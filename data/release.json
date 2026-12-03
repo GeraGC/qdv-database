@@ -1,0 +1,14 @@
+{
+ "version": "preview",
+ "built": "2026-12-03T15:03:17",
+ "doi": null,
+ "concept_doi": null,
+ "repo_url": "https://github.com/GeraGC/qdv-database",
+ "authors": [
+  "Gerard Gonzalo Calbet\u00f3"
+ ],
+ "title": "QDV database: quaternionic Darmon\u2013Vonk J values and their algebraic recognitions",
+ "build_commit": "437e8e845aa489d591945fbf48d38fd469ec2c75",
+ "build_dirty": false,
+ "public": true
+}
