@@ -23,6 +23,8 @@ data/
   manifests/export_<p_D_N>_<stamp>.json     provenance, sha256 of every input file, counts and timings of a run
   precomputed/tree.json                     algebras -> orders -> (Fuchsian group, candidates, embeddings)
   arith_groups/<fuchsian|sarith>/<id>/<grouptype>.json.gz   the stored groups, unchanged (darmonpoints arithgroup_io)
+  investigations/catalog.json               the investigations (see "Investigations" below)
+  investigations/z_rising/...               Hecke operators as discriminant rising
 ```
 
 The pinned precision of each triplet is in `exporter/levels.json` (under git), with the reason for the choice.
@@ -206,12 +208,18 @@ exported value has `s = 1`, and `tests/check_export.py` checks the formulas on t
 {"schema_version", "updated",
  "kinds": {"jvalues": {"title", "levels": {"<p_D_N>": {
    p, D, N, precision, precision_reason, padic_field (null if it varies), padic_fields,
-   sessions: {Dco: session}, runs: {Dco: run}, killers: [JSON strings], discs, n_points,
+   sessions: {Dco: session}, sessions_pinned, sessions_ignored: {Dco: [session]},
+   runs: {Dco: run}, killers: [JSON strings], discs, n_points,
    pairs: [{Dco, Dcy, n_points, H, H_agrees, file, bytes}],
    index, index_bytes,
    labels: {available, check, convention},
    provenance}}}}}
 ```
+
+`sessions` are the J-value sessions read, one per cocycle discriminant. Since 2026-12-09 they are pinned in
+`exporter/levels.json` (`sessions_pinned: true`); other sessions at the same precision, such as the rising and Hecke
+runs of the investigations, which also store values of fundamental cycle discriminants, are not read and are listed in
+`sessions_ignored`.
 
 `provenance` holds:
 - the export time and host, and the arguments;
@@ -242,6 +250,58 @@ The manifest of each run adds the sha256 of every input file.
 
 - products of several values (PS > 1);
 - values at other precisions;
-- the rising cycle discriminants (P100, investigation (z));
-- the Hecke-translated values;
+- the rising cycle discriminants at P100 (investigation (z), superseded by the P700 values of "Investigations");
+- the Hecke-translated values outside the investigation "Hecke operators as discriminant rising";
 - the (S, c) labels for N > 1 (investigation (j) has them only on an unmerged branch).
+
+## Investigations
+
+Each investigation has its own schema version (`schema_version`, independent of the J values) and its own folder.
+
+`investigations/catalog.json`: `{schema_version, updated, investigations: [{id, title, status ("available" |
+"in preparation"), page, summary, stats, triplet}]}`.
+
+### Hecke operators as discriminant rising (`investigations/z_rising/`, written by `exporter/export_rising.py`)
+
+The values are J^+ of 5.6.1 at precision 700. The inputs are the per-point verification files of the investigation
+(`rising_dataset/scripts/verify_points.py`), which carry the exact prediction and the checks, and the stored values
+they point to. Nothing is recomputed by the exporter.
+
+**Labels.** A Hecke-acted value: `5.6.1-<Dco>.<D>-<i>.<j>-Jp-T<l>` (T_l on the cycle) or `...-T<l>c` (on the
+cocycle), with i the cocycle embedding and j the cycle embedding. A constituent: `5.6.1-<Dco>.<disc>-<i>.<k>-Jp`, with
+disc = D (conductor 1; the same label as in the J values when the pair is there) or D l^2 (conductor l), and k the
+optimal embedding of that discriminant (the order of `Precomputed_data/embeddings.json`).
+
+**`meta.json`**: `{schema_version, id, title, triplet, stats: {points, pairs, primes, verified, vacuous, fails,
+constituents}, examples: [{title, label, note}], pairs: [{Dco, D, n_points, file, bytes}], provenance: {exported, host,
+sources, inputs_sha256, code}}`.
+
+**`index.json`**: column-wise, one row per Hecke-acted value. Columns: `label, source, side ("cycle" | "cocycle"), Dco,
+Dcy, i, j, ell, ell_in_K ("split" | "inert" | "ramified"), u_ell, fibre, n_rising (#emb of D l^2), hplus, clplus,
+q, cond_l, cond_1 (the exponents as text, e.g. "[0]·[2]⁻¹"), zeta (order), status ("verified" | "vacuous" | "fails"),
+equiv (cocycle side: order of the ratio to the cycle side)`.
+
+**`pairs/<Dco>_<D>.json`**:
+One file per (Dco, D), whatever the sources: e.g. 53_77 holds the Tier A points (l <= 23, all cocycle embeddings) and
+the production points (cocycle embedding 0, l = 19 and l >= 29).
+- `padic_field` (as in the J values), `precision`, `sources` (list), `narrow: {h, hplus, Clplus, eps, eps_norm, forms}`;
+- `embeddings: {base: [vector], rising: {disc: [vector]}}`: the image of w = (disc mod 2 + sqrt disc)/2 in the basis
+  1, i, j, k of B = (6, 5 | Q);
+- `runs: [{source, i, rising_session, hecke_sessions: {j: {l: session}}, hecke_sessions_cocycle, hecke_dirs: [path],
+  rising_files: {l: path}}]`: `hecke_dirs` in merge order, a later directory wins prime by prime (production stored
+  only its new primes for 53_77 and 93_8; l = 0 and l <= 23 come from the datasets copy);
+- `values: {base: {i: {e: {label, J, factor}}}, rising: {i: {l: {k: {label, J, factor}}}}}`: the stored value is
+  u = J^factor;
+- `points: [{label, source, run, side, i, e, l, kron, u_l, fibre, n_rising, u, q, neighbours, classes, pred, zeta_order,
+  control_vacuous, equivariance_zeta_order, status, hecke_file, hecke_session, J, factor}]`:
+  - `run`: the index in `runs`; `hecke_file`, `hecke_session`: the file and session the acted value was read from;
+  - `neighbours: {rising: {k: n}, base: {e: n}}`: the T_l-neighbours of psi_e among the stored embeddings (exact);
+  - `classes: [[k0, k]]`: the fibre member k0 and the stored class k it is written on (k = k0 when q = 1, the class of
+    the conjugate embedding when q = -1);
+  - `pred: {rising: {k: E}, base: {e: M}}`: the exponents of the decomposition J(T_l Delta) = zeta prod J^E prod J^M;
+  - `zeta_order`: the order of the quotient as a root of unity (null if it is not one); `control_vacuous`: whether the
+    product with the conductor-l exponents negated is a root of unity too.
+
+The point pages build the three checks (Sage script, integer-only Python, in-page check) from these records with
+`site/assets/rising.js`; `tests/check_rising_snippets.py` runs all three for every point.
+

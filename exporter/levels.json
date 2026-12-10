@@ -1,12 +1,12 @@
 {
- "description": "Pinned precision of the exported J values per level (decided 2026-11-25, phase 3): the highest precision with one session per cocycle discriminant and PS=1 recognitions (lindep, algdep, in-field, certificates) for every cocycle embedding.",
+ "description": "Pinned precision of the exported J values per level (decided 2026-11-25, phase 3): the highest precision with one session per cocycle discriminant and PS=1 recognitions (lindep, algdep, in-field, certificates) for every cocycle embedding. Sessions pinned per cocycle discriminant (2026-12-09): the sessions of the 2026-11-25 export; other sessions at the same precision (e.g. the (l) Tier A rising runs of 2026-11-25/26 under 5_6_1) are ignored.",
  "levels": {
-  "3_10_1": {"precision": 700, "reason": "highest precision; P200/P400 superseded"},
-  "3_10_7": {"precision": 500, "reason": "highest precision; P200/P400 superseded"},
-  "3_14_5": {"precision": 500, "reason": "highest precision; P200/P400 superseded"},
-  "5_6_1": {"precision": 700, "reason": "highest precision; P100 (rising discriminants, investigation (z)), P200, P400 not exported"},
-  "5_6_7": {"precision": 500, "reason": "highest precision; P200/P400 superseded"},
-  "5_14_3": {"precision": 500, "reason": "highest precision; P200 superseded"},
-  "7_6_5": {"precision": 500, "reason": "highest precision; P200 and P300 not exported; support lindeps at P500"}
+  "3_10_1": {"precision": 700, "reason": "highest precision; P200/P400 superseded", "sessions": {"5": "121126_195115", "8": "121126_195133", "53": "121126_195137", "77": "121126_195143", "92": "121126_195150"}},
+  "3_10_7": {"precision": 500, "reason": "highest precision; P200/P400 superseded", "sessions": {"8": "121126_200026", "53": "121126_200339", "77": "121126_200538", "92": "121126_200619"}},
+  "3_14_5": {"precision": 500, "reason": "highest precision; P200/P400 superseded", "sessions": {"5": "121126_195442", "56": "121126_200054", "101": "121126_200238", "104": "121126_200709", "140": "121126_201022"}},
+  "5_6_1": {"precision": 700, "reason": "highest precision; P100 (rising discriminants, investigation (z)), P200, P400 not exported", "sessions": {"8": "121126_205448", "12": "121126_205541", "53": "121126_205550", "77": "121126_205600", "92": "121126_205617", "93": "121126_205627"}},
+  "5_6_7": {"precision": 500, "reason": "highest precision; P200/P400 superseded", "sessions": {"8": "121126_195633", "53": "121126_195851", "77": "121126_195922", "92": "121126_195939", "93": "121126_200002"}},
+  "5_14_3": {"precision": 500, "reason": "highest precision; P200 superseded", "sessions": {"12": "131126_071808", "13": "131126_071932", "28": "131126_072018"}},
+  "7_6_5": {"precision": 500, "reason": "highest precision; P200 and P300 not exported; support lindeps at P500", "sessions": {"5": "131126_050847", "24": "131126_050954", "69": "131126_051017"}}
  }
 }

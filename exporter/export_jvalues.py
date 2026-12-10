@@ -271,9 +271,20 @@ def export_level(args) -> dict:
     for f in root.glob(f"*/*/*_{args.precision}_*.sobj"):
         m = re.fullmatch(r"\d+_\d+_(\d{6}_\d{6})\.sobj", f.name)
         sessions.setdefault(int(f.parent.parent.name), set()).add(m.group(1))
+    pinned = {int(k): v for k, v in (getattr(args, "sessions", None) or {}).items()}
+    ignored = {}
+    if pinned:
+        # sessions pinned in exporter/levels.json: other sessions at this precision (e.g. rising or Hecke runs of the
+        # investigations, which also store fundamental Dcy values) are left out and recorded in the provenance
+        missing = {Dco: s for Dco, s in pinned.items() if s not in sessions.get(Dco, set())}
+        unpinned = sorted(set(sessions) - set(pinned))
+        if missing or unpinned:
+            raise RuntimeError(f"pinned sessions at P{args.precision} not found {missing}, or Dco without a pin {unpinned}")
+        ignored = {Dco: sorted(s - {pinned[Dco]}) for Dco, s in sorted(sessions.items()) if s - {pinned[Dco]}}
+        sessions = {Dco: {pinned[Dco]} for Dco in sessions}
     ambiguous = {Dco: s for Dco, s in sessions.items() if len(s) != 1}
     if ambiguous:
-        raise RuntimeError(f"several sessions at P{args.precision}: {ambiguous}; pin one")
+        raise RuntimeError(f"several sessions at P{args.precision}: {ambiguous}; pin one in exporter/levels.json")
     dbs = {Dco: JValuesDB(p, D, N, Dco, args.precision, s.pop()) for Dco, s in sorted(sessions.items())}
     for db in dbs.values():
         for f in db.files:
@@ -414,6 +425,7 @@ def export_level(args) -> dict:
     level_entry = {"p": p, "D": D, "N": N, "precision": args.precision,
                    "padic_field": fields_seen[0] if len(fields_seen) == 1 else None, "padic_fields": fields_seen,
                    "sessions": {Dco: db.session_id for Dco, db in dbs.items()},
+                   "sessions_pinned": bool(pinned), "sessions_ignored": ignored,
                    "runs": {Dco: runs[Dco] for Dco in dbs},
                    "killers": sorted({json.dumps(r.get("killer"), sort_keys=True) for r in runs.values()}),
                    "precision_reason": args.precision_reason, "discs": discs,
@@ -455,12 +467,14 @@ def main():
         if args.precision is None:
             args.precision = config[args.level]["precision"]
         args.precision_reason = config.get(args.level, {}).get("reason")
+        args.sessions = config.get(args.level, {}).get("sessions") if args.precision == config.get(args.level, {}).get(
+            "precision") else None
         export_level(args)
         return
     for level, entry in config.items():
         print(f"== {level} at P{entry['precision']}", flush=True)
         export_level(argparse.Namespace(level=level, precision=entry["precision"], out=args.out, pairs=None,
-                                        precision_reason=entry.get("reason")))
+                                        precision_reason=entry.get("reason"), sessions=entry.get("sessions")))
 
 
 if __name__ == "__main__":

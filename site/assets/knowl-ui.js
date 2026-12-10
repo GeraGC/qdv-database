@@ -1,6 +1,7 @@
 // Knowl popovers: any element with data-knowl="<id>" opens a short explanation (assets/knowls.js) next to it, with a
 // link to the full page knowl.html?id=<id>. KaTeX is loaded on first use, so pages without math stay light.
 import { KNOWLS } from "./knowls.js";
+import { ROOT } from "./common.js";
 
 let katexPromise = null;
 
@@ -11,11 +12,11 @@ export function ensureKatex() {
       if (!document.querySelector('link[href$="katex.min.css"]')) {
         const css = document.createElement("link");
         css.rel = "stylesheet";
-        css.href = "vendor/katex-0.16.47/katex.min.css";
+        css.href = ROOT + "vendor/katex-0.16.47/katex.min.css";
         document.head.appendChild(css);
       }
       const s = document.createElement("script");
-      s.src = "vendor/katex-0.16.47/katex.min.js";
+      s.src = ROOT + "vendor/katex-0.16.47/katex.min.js";
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
@@ -64,7 +65,7 @@ export async function openKnowl(anchor, id) {
     <div class="knowl-head"><strong>${k.title}</strong>${k.reviewed ? "" : ' <span class="badge warn" title="Not yet reviewed by the authors">draft</span>'}
       <button class="knowl-close" aria-label="Close">×</button></div>
     <div class="knowl-body">${renderMath(k.short)}</div>
-    <div class="knowl-foot"><a href="knowl.html?id=${id}">More</a> · <a href="help.html">All explanations</a></div>`;
+    <div class="knowl-foot"><a href="${ROOT}knowl.html?id=${id}">More</a> · <a href="${ROOT}help.html">All explanations</a></div>`;
   document.body.appendChild(pop);
   pop.querySelector(".knowl-close").addEventListener("click", closeKnowl);
   const width = pop.offsetWidth;

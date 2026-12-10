@@ -15,6 +15,7 @@
     <a href="index.html" aria-current="page">Home</a>
     <a href="jvalues.html">J values</a>
     <a href="precomputed.html">Algebras and groups</a>
+    <a href="investigations.html">Investigations</a>
     <a href="help.html">Help</a>
   </nav>
 </header>
@@ -51,11 +52,12 @@
       <p class="stats" id="pre-stats">Loading…</p>
       <a class="btn primary" href="precomputed.html">Browse algebras and groups</a>
     </section>
-    <section class="card soon">
+    <section class="card">
       <h2>Investigations</h2>
-      <p>Visual summaries of the experiments: Shimura reciprocity, valuations against Rickards' intersection numbers,
-        Hecke eigenforms.</p>
-      <p class="stats">In preparation</p>
+      <p>Experiments built on the data, each with its own page and dataset. First available: Hecke operators as
+        discriminant rising. In preparation: Shimura reciprocity, valuations against Rickards' intersection numbers.</p>
+      <p class="stats" id="inv-stats">Loading…</p>
+      <a class="btn primary" href="investigations.html">Browse investigations</a>
     </section>
   </div>
 </main>
@@ -89,6 +91,10 @@ getCatalog().then((cat) => {
 }).catch((e) => {
   document.getElementById("jvalues-stats").textContent = `Could not load the catalog: ${e.message}`;
 });
+getJSON("investigations/catalog.json").then((c) => {
+  const av = c.investigations.filter((x) => x.status === "available");
+  document.getElementById("inv-stats").textContent = `${av.length} available · ${c.investigations.length - av.length} in preparation`;
+}).catch(() => { document.getElementById("inv-stats").textContent = "Not available"; });
 </script>
 </body>
 </html>

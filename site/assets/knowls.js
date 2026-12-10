@@ -28,6 +28,7 @@ export const CATEGORIES = [
   ["certificates", "Certificates and fields"],
   ["precomputed", "Quaternion algebras and groups"],
   ["usage", "Using the data"],
+  ["investigations", "Investigations: Hecke operators as discriminant rising"],
   ["references", "References"],
 ];
 
@@ -323,5 +324,52 @@ export const KNOWLS = {
     cat: "references", title: "SageMath",
     short: String.raw`The Sage Developers, <i>SageMath</i>: <a href="https://www.sagemath.org">sagemath.org</a>.`,
     see: [], source: "", reviewed: false,
+  },
+
+  // INVESTIGATIONS: Hecke operators as discriminant rising (investigations/rising/). DRAFT 2026-12-09.
+  rising_model: {
+    cat: "investigations", title: "Hecke operators as discriminant rising",
+    short: String.raw`For a prime $\ell \nmid 30$, the Hecke operator $T_\ell$ replaces the cycle of an ${kl("embeddings", "optimal embedding")} $\psi$ of $\mathcal{O}_D$ by the cycles of its $\ell + 1$ neighbours $\alpha\psi\alpha^{-1}$, $\alpha \in R$ of reduced norm $\ell$. The $1 + (D/\ell)$ neighbours that are again optimal for $\mathcal{O}_D$ are the ${kl("rising_narrow", "$[\mathfrak l]\psi$")}; the others are optimal for the order of conductor $\ell$, of discriminant $D\ell^2$, and form the ${kl("rising_fibre", "fibre")} of $\psi$. Hence $J(T_\ell\Delta_\psi) = \zeta \prod_{\psi' \in \mathrm{fibre}(\psi)} J(\Delta_{\psi'}) \prod_{\mathfrak l \mid \ell} J(\Delta_{[\mathfrak l]\psi})$ with $\zeta$ a root of unity.`,
+    body: String.raw`<p>This is the classical action of $T_\ell$ on optimal embeddings, as for Heegner points. The investigation checks it numerically, for every stored Hecke-acted value, with the prediction computed exactly from the embeddings (${kl("rising_check", "the check")}). The conductor-$\ell$ factors are written on the stored classes of discriminant $D\ell^2$, with the ${kl("rising_orientation", "orientation convention")} of the stored cycles.</p>`,
+    see: ["rising_fibre", "rising_narrow", "rising_orientation", "rising_check", "rising_side"], source: "investigations/z_hecke_eigenforms/reports/rising_discriminants.md", reviewed: false,
+  },
+  rising_fibre: {
+    cat: "investigations", title: "Fibre and unit index",
+    short: String.raw`The $\ell - (D/\ell)$ neighbours of $\psi$ that are optimal for $\mathcal{O}_{D\ell^2} = \mathbb{Z} + \ell\mathcal{O}_D$ are permuted by the units of $\mathcal{O}_D$ in orbits of size $u_\ell$, the least $k \ge 1$ with $\varepsilon^k \in \mathcal{O}_{D\ell^2}$ ($\varepsilon$ the generator of the norm-one units). Each orbit is one cycle of conductor $\ell$, so the fibre of $\psi$ has $(\ell - (D/\ell))/u_\ell$ classes, and the order of discriminant $D\ell^2$ has $\#\mathrm{emb}(D)\,(\ell - (D/\ell))/u_\ell$ optimal embeddings.`,
+    body: String.raw`<p>Which stored embedding $\varphi$ of discriminant $D\ell^2$ is in the fibre of $\psi$ is decided exactly: it is when the reduced norm on the lattice of intertwiners $\{x \in R : x\,\psi(\ell\sqrt D) = \varphi(\sqrt{D\ell^2})\,x\}$ represents $\ell$. That norm is $g$ times a primitive binary quadratic form of discriminant $D$, so the question is an equivalence of forms.</p>`,
+    see: ["rising_model", "rising_narrow"], source: "rising_dataset/scripts/fibre_table.py", reviewed: false,
+  },
+  rising_narrow: {
+    cat: "investigations", title: "Conductor-1 neighbours and the narrow class",
+    short: String.raw`When $\ell$ splits in $\mathbb{Q}(\sqrt D)$, two neighbours of $\psi$ are again optimal for $\mathcal{O}_D$: $[\mathfrak l]\psi$ and $[\bar{\mathfrak l}]\psi$, where the narrow class group $\mathrm{Cl}^+(D)$ acts on the optimal embeddings; when $\ell$ ramifies there is one, $[\mathfrak l]\psi$; when $\ell$ is inert, none. $[\mathfrak l]\psi = \psi$ exactly when $\mathfrak l$ has a totally positive generator.`,
+    body: String.raw`<p>The class is computed from the binary quadratic form of the intertwiner lattice of $\psi$ and $\psi'$, compared with the forms $(\ell, b, c)$ of the primes above $\ell$. For the exported discriminants $\mathrm{Cl}^+(D)$ is 1, $C_2$ or $C_2 \times C_2$ (168, 348).</p>`,
+    see: ["rising_model", "rising_fibre"], source: "", reviewed: false,
+  },
+  rising_orientation: {
+    cat: "investigations", title: "Orientation of the stored conductor-ℓ cycles (u, q)",
+    short: String.raw`The stored cycle of an embedding $\varphi$ of discriminant $D\ell^2$ uses its own unit and the fixed point $\tau_\varphi$ on which $\varphi(\sqrt{D\ell^2})$ acts by the chosen square root in $\mathbb{Q}_{25}$; the Hecke translate of $\Delta_\psi$ uses the unit of $D$ and the point $\alpha\tau_\psi$. With $u = \pm1$ the relative direction of the units and $q = \sqrt{4D\ell^2}/(\ell\sqrt{4D}) = \pm1$, a fibre class $\varphi$ enters as $J(\Delta_\varphi)^{u}$ when $q = 1$, and as $J(\Delta_{\bar\varphi})^{-u}$ when $q = -1$.`,
+    body: String.raw`<p>Reversing the unit inverts $J$; changing the fixed point does not: the piece $(\gamma_\varphi, \bar\tau_\varphi)$ is the reversed cycle of the conjugate embedding $\bar\varphi$. The point pages show, for $q = -1$, which fibre member each stored class comes from. $q$ depends on $\ell$ modulo 5 and on the model of $\mathbb{Q}_{25}$ of the run.</p>`,
+    see: ["rising_fibre", "rising_check"], source: "rising_discriminants.md §5 (corrected 2026-12-09)", reviewed: false,
+  },
+  rising_side: {
+    cat: "investigations", title: "Hecke operator on the cycle or on the cocycle",
+    short: String.raw`$T_\ell$ can act on the cycle, $J(\varphi, T_\ell\Delta)$, or on the cocycle, $J(T_\ell\varphi, \Delta)$ (one more lift of the cocycle per prime). By Hecke equivariance the two agree up to the stored factor and a root of unity, so both decompose with the same constituents; for each cocycle-side value the page also reports the ratio of the two.`,
+    see: ["rising_model", "rising_check"], source: "", reviewed: false,
+  },
+  rising_check: {
+    cat: "investigations", title: "The check of a Hecke-acted value",
+    short: String.raw`A value is <b>verified</b> when $J(T_\ell\Delta)$ divided by the predicted product of its constituents (with the stored factors normalized) is a root of unity to the full precision $5^{700}$, and the <b>control</b>, the same product with the conductor-$\ell$ exponents reversed, is not. When the control is a root of unity too (e.g. all $J^+$ of the pair are torsion) the point is <b>vacuous</b>; it <b>fails</b> when the quotient is not a root of unity.`,
+    body: String.raw`<p>The prediction uses no $J$ value: the fibre and the conductor-1 neighbours come from the embeddings alone (${kl("rising_fibre", "fibre")}, ${kl("rising_narrow", "narrow class")}). This is ${kl("evidence", "numerical evidence")}.</p>`,
+    see: ["rising_model", "rising_selfcheck"], source: "rising_dataset/scripts/verify_points.py", reviewed: false,
+  },
+  rising_selfcheck: {
+    cat: "investigations", title: "Check it yourself",
+    short: String.raw`Each point page gives the check three ways: a SageMath script that rebuilds every value in $\mathbb{Q}_5(g)$ and divides; the same computation in the page, with integers modulo $5^N$ (multiplication in $(\mathbb{Z}/5^N)[g]$, the valuation and the order of the quotient as a root of unity); and that integer-only check as plain Python, which also runs in the browser through Sagebrush (which has no unramified extensions of $\mathbb{Q}_p$).`,
+    see: ["rising_check", "sage"], source: "", reviewed: false,
+  },
+  rising_source: {
+    cat: "investigations", title: "Sources of the Hecke-acted values",
+    short: String.raw`<b>tierA</b>: a recomputation at precision 700 of the pairs among the discriminants 8, 53, 77, 93, for every cocycle and cycle embedding, both acting sides, $\ell \in \{7, 11, 13, 17, 23\}$, with the conductor-$\ell$ values. <b>prod</b>: the dataset of this investigation, at precision 700 for cocycle embedding 0: 14 pairs with cycle discriminants up to 348 (narrow class groups up to $C_2\times C_2$), every cycle embedding, all $7 \le \ell < 100$, on the cycle side, and for $D_{co} = 12, 53$ (and $93$ at $\ell \le 23$) on the cocycle side too. For 53_77 and 93_8 it adds $\ell = 19$ and $\ell \ge 29$ to Tier A.`,
+    see: ["rising_model"], source: "", reviewed: false,
   },
 };

@@ -236,3 +236,31 @@ details > summary { cursor: pointer; color: var(--accent); }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font: inherit; font-size: 0.9em; }
 .linkbtn:hover { text-decoration: underline; }
 .level-shortcuts { color: var(--muted); }
+
+/* Investigations (rising*.html, investigations.html) */
+.crumbs { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0.6rem; }
+.crumbs a { color: var(--muted); }
+.formula.big { font-size: 1.15rem; overflow-x: auto; padding: 0.8rem 0.6rem; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin: 0.6rem 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.6rem 0 1rem; }
+.tiles > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.9rem;
+  min-width: 9rem; display: flex; flex-direction: column; }
+.tiles b { font-size: 1.4rem; }
+.tiles span { color: var(--muted); font-size: 0.85rem; }
+.cards.examples { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.card.example { text-decoration: none; color: inherit; display: block; }
+.card.example:hover { border-color: var(--accent); }
+.card.example h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+table.tbl { border-collapse: collapse; font-size: 0.88rem; margin: 0.3rem 0 0.6rem; }
+table.tbl th, table.tbl td { border-bottom: 1px solid var(--border); padding: 0.25rem 0.6rem; text-align: left; vertical-align: top; }
+table.tbl th { background: var(--surface-2); font-weight: 600; }
+table.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.tbl tr.hl td { background: var(--accent-soft); }
+.tabs { display: flex; gap: 0.3rem; border-bottom: 1px solid var(--border); margin: 0.4rem 0 0.6rem; }
+.tab { background: none; border: 1px solid transparent; border-bottom: none; padding: 0.35rem 0.8rem; cursor: pointer;
+  border-radius: var(--radius) var(--radius) 0 0; color: var(--muted); font: inherit; }
+.tab.active { border-color: var(--border); background: var(--surface); color: var(--text); margin-bottom: -1px; }
+pre.bigval { white-space: pre; overflow-x: auto; max-height: 28rem; }
+.cl { color: #1f5fbf; }
+.c1 { color: #b25e00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cl { color: #8db8e3; } :root:not([data-theme="light"]) .c1 { color: #e2a35a; } }

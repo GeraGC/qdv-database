@@ -1,7 +1,10 @@
 // Shared helpers of the site: data loading (with a cache), labels, Sage snippets, clipboard, small formatting.
 // Every page is a plain ES module; no build step. Data files are described in SCHEMA.md.
 
-export const DATA = "data/";
+/** The site root (the folder of index.html), from this module's own URL: pages in sub-folders (investigations/...)
+ *  load data and link to root pages through it. */
+export const ROOT = new URL("../", import.meta.url).href;
+export const DATA = ROOT + "data/";
 const cache = new Map();
 
 /** Fetch a JSON file of the export once (path relative to data/). */
