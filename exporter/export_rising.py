@@ -37,6 +37,7 @@ import sage.all  # noqa: E402,F401
 from sage.all import ZZ, load  # noqa: E402
 
 from exporter import encode  # noqa: E402
+from exporter.inv_catalog import update_catalog  # noqa: E402
 
 HOME = Path.home() / "DarmonVonk"
 INV = HOME / "investigations/z_hecke_eigenforms/rising_dataset"
@@ -44,6 +45,8 @@ DATASETS = HOME / "datasets"
 WORK = HOME / "PhD_tests/Level_computations"
 SCHEMA_VERSION = 1
 TRIPLET = (5, 6, 1)
+TRIPLET_ID = "_".join(map(str, TRIPLET))  # "5_6_1"
+PRECISION = 700
 ID = "z_rising"
 
 
@@ -66,13 +69,13 @@ def embeddings_table():
         p = root / "Precomputed_data/embeddings.json"
         if p.exists():
             for k, v in json.loads(p.read_text()).items():
-                if k.startswith("EMB_6_1_"):
+                if k.startswith(f"EMB_{TRIPLET[1]}_{TRIPLET[2]}_"):
                     tab[int(k.split("_")[-1])] = v["embeddings"]
     return tab
 
 
 def label(Dco, D, i, j, l=None, side="cycle"):
-    base = f"5.6.1-{Dco}.{D}-{i}.{j}-Jp"
+    base = f"{'.'.join(map(str, TRIPLET))}-{Dco}.{D}-{i}.{j}-Jp"
     return base if l is None else f"{base}-T{l}{'c' if side == 'cocycle' else ''}"
 
 
@@ -171,9 +174,9 @@ def export(args):
         assert len({p["label"] for p in points}) == len(points), ("duplicate labels", Dco, D)
         embeddings = {"base": emb[D], "rising": {str(D * int(l) ** 2): emb[D * int(l) ** 2]
                                                   for v in vers for r in v["runs"] for l in r["files"]["rising"]}}
-        assert {r["precision"] for v in vers for r in v["runs"]} == {700}
-        pair = {"schema_version": SCHEMA_VERSION, "triplet": "5_6_1", "Dco": Dco, "D": D,
-                "sources": sorted({v["source"] for v in vers}), "precision": 700, "padic_field": field,
+        assert {r["precision"] for v in vers for r in v["runs"]} == {PRECISION}
+        pair = {"schema_version": SCHEMA_VERSION, "triplet": TRIPLET_ID, "Dco": Dco, "D": D,
+                "sources": sorted({v["source"] for v in vers}), "precision": PRECISION, "padic_field": field,
                 "narrow": {"h": cand[D]["h"], "hplus": cand[D]["hplus"], "Clplus": cand[D]["Clplus"],
                            "eps": cand[D]["eps"], "eps_norm": cand[D]["eps_norm"], "forms": cand[D]["forms"]},
                 "embeddings": embeddings, "runs": runs, "values": values, "points": points}
@@ -249,20 +252,18 @@ def export(args):
              "constituents": sum(len(v) for f in (out / "pairs").glob("*.json")
                                  for i in json.loads(f.read_text())["values"]["rising"].values() for v in i.values())}
     meta = {"schema_version": SCHEMA_VERSION, "id": ID, "title": "Hecke operators as discriminant rising",
-            "triplet": "5_6_1", "stats": stats, "examples": examples, "pairs": pair_summ,
+            "triplet": TRIPLET_ID, "precision": PRECISION, "stats": stats, "examples": examples, "pairs": pair_summ,
             "provenance": {"exported": started, "host": __import__("socket").gethostname(), "sources": args.sources,
                            "inputs_sha256": sources,
                            "code": {"dvk-database": git_info(REPO), "investigations": git_info(HOME / "investigations")}}}
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
-    cat_path = Path(args.out) / "investigations" / "catalog.json"
-    cat = {"schema_version": SCHEMA_VERSION, "updated": started, "investigations": [
-        {"id": ID, "title": meta["title"], "status": "available", "page": "investigations/rising/",
-         "summary": "The Hecke-acted value J(T_ℓΔ) as a product of the values of the cycles of discriminant Dℓ² over its "
-                    "fibre and of the conductor-1 neighbours [𝔩]ψ, checked exactly for every point.",
-         "stats": {k: stats[k] for k in ("points", "pairs", "verified")}, "triplet": "5_6_1"},
-        {"id": "j_shimura", "title": "Shimura reciprocity", "status": "in preparation"},
-        {"id": "h_rickards", "title": "Valuations and Rickards' intersection numbers", "status": "in preparation"}]}
-    cat_path.write_text(json.dumps(cat, indent=1))
+    update_catalog(args.out, {
+        "id": ID, "title": meta["title"], "status": "available", "page": "investigations/rising/",
+        "summary": "The Hecke-acted value J(T_ℓΔ) as a product of the values of the cycles of discriminant Dℓ² over its "
+                   "fibre and of the conductor-1 neighbours [𝔩]ψ, checked exactly for every point.",
+        "stats": {k: stats[k] for k in ("points", "pairs", "verified")}, "triplet": TRIPLET_ID,
+        "stats_text": f"{stats['points']:,} Hecke-acted values · {stats['pairs']} pairs (Dco, Dcy) · "
+                      f"{stats['verified']:,} verified · triplet {'.'.join(map(str, TRIPLET))}"})
     print(f"{len(rows)} points ({stats['verified']} verified, {stats['vacuous']} vacuous, {stats['fails']} fail), "
           f"{stats['constituents']} conductor-l values", flush=True)
 

@@ -28,7 +28,8 @@ export const CATEGORIES = [
   ["certificates", "Certificates and fields"],
   ["precomputed", "Quaternion algebras and groups"],
   ["usage", "Using the data"],
-  ["investigations", "Investigations: Hecke operators as discriminant rising"],
+  ["inv_rising", "Investigations: Hecke operators as discriminant rising"],
+  ["inv_rickards", "Investigations: q-adic valuations and Rickards' intersection numbers"],
   ["references", "References"],
 ];
 
@@ -327,48 +328,114 @@ export const KNOWLS = {
   },
 
   // INVESTIGATIONS: Hecke operators as discriminant rising (investigations/rising/). DRAFT 2026-12-09.
+  rickards_conjecture: {
+    cat: "inv_rickards", title: "Rickards' conjecture on the factorisation of J values",
+    short: String.raw`Darmon–Vonk ${cite("dv21", "Conj. 3.27")} and Rickards ${cite("ric21", "Conj. 12")}, for $\Gamma = \mathrm{SL}_2(\mathbb{Z}[1/p])$: if a prime $q$ splits in $K_1$ or in $K_2$ then $\mathrm{ord}_q J_p(\tau_1, \tau_2) = 0$; otherwise, for a suitable embedding of $H$ into $\overline{\mathbb{Q}}_q$, $\mathrm{ord}_q J_p(\tau_1, \tau_2) = (\varphi_1 \cdot \varphi_2)_q$, the ${kl("rickards_int", "$q$-weighted intersection number")}, in a maximal order of the quaternion algebra ramified at $\{p, q\}$, of the optimal embeddings $\varphi_i$ attached to $\tau_i$.`,
+    body: String.raw`<p>Our J values come from the algebra $B$ of discriminant $D$, split at $p$. The transcription tested here replaces the algebra ramified at $\{p, q\}$ by the algebra of discriminant $D p q$ (the <i>core</i> comparison, for $q$ coprime to $Dp$); the cases $q \mid D$ and $q = p$ are explored with other algebras (${kl("rickards_tier", "tiers")}). The bijections $\varphi \mapsto \alpha(\varphi)$ between our embeddings and those of the comparison order are not given by the conjecture: the investigation searches the ${kl("rickards_maps", "strong maps")}, compatible with orientations and class groups.</p><p>The observed side is $\mathrm{ord}_{\mathfrak P} J$ at each prime $\mathfrak P$ of the field $H$ above $q$, computed exactly from J located in $H$ (${kl("rickards_levelB", "valuation sources")}). Status: ${kl("evidence", "numerical evidence")}.</p>`,
+    see: ["rickards_int", "rickards_maps", "rickards_tier", "rickards_verdict"], source: "investigations/h_rickards_intersections/run.py (docstring); results/REPORT.md", reviewed: false,
+  },
+  rickards_int: {
+    cat: "inv_rickards", title: "q-weighted intersection number Int^q",
+    short: String.raw`For two optimal embeddings $\varphi_1, \varphi_2$ into an order $\mathcal{O}$, $\mathrm{Int}^q(\varphi_1, \varphi_2) = \sum \operatorname{sign}(\ell)\,(b + v_q(\ell))$ over the $x$-linked pairs of Rickards' ${cite("qq")}, with $\ell$ their signed level; $b = 1$ is Rickards' $\mathrm{Int}^q$ (Darmon–Vonk (70)–(71)), $b = 0$ the weight of Darmon–Vonk (39)–(40), used here only at $q = p$.`,
+    body: String.raw`<p>The matrix $M = \mathrm{Int}^q$ is computed between all the optimal embeddings of discriminants $D_{co}$ and $D_{cy}$ into the comparison order, listed in Q-Quadratic's sorted tables: one row per orientation (labelled by the primes at which it differs from the first) and one position per narrow class. The computation is reproducible: with gp's seed 0 the export recomputes every table and matrix and finds the stored ones.</p>`,
+    see: ["rickards_conjecture", "rickards_maps"], source: "level_computations/intersections.gp (iq_weight, iq_tablematrix)", reviewed: false,
+  },
+  rickards_tier: {
+    cat: "inv_rickards", title: "Tiers and cases of a comparison",
+    short: String.raw`<b>Core, under the hypotheses</b>: $q$ coprime to $D p D_{co} D_{cy}$ and $\gcd(D_{co}, D_{cy}) = 1$, compared in the algebra of discriminant $Dpq$; this is the transcription of the conjecture. <b>Core, outside the hypotheses</b>: the same algebra when $q \mid D_{co}D_{cy}$ or the discriminants share a factor. <b>Exploratory</b> ($q \mid D$): the swap algebra of discriminant $Dp/q$ and an Eichler order of level $q$ in it, not part of the conjecture. <b>Diagnostics</b> ($q = p$): $B$ itself with our own embeddings, the analogue of Darmon–Vonk Thm. 3.26.`,
+    see: ["rickards_conjecture", "rickards_qp"], source: "investigations/h_rickards_intersections/summary.py", reviewed: false,
+  },
+  rickards_maps: {
+    cat: "inv_rickards", title: "Strong maps",
+    short: String.raw`A strong map sends our embedding $a$ (row $r$, class position $i$ in our sorted table) to the comparison embedding in the row labelled $((\mathrm{label}(r) \cap \mathrm{Ram}) \,\triangle\, s) \cup c$ at position $t \cdot i$: $s$ shifts our orientations at the ramified primes of $D$, $c$ fixes the orientation at the primes not ramified in $B$ (such as $p$, $q$), $t$ is a class translation. A match is $V[a, b] = \pm M[\alpha(a)][\beta(b)]$ for a pair of strong maps and one global sign.`,
+    body: String.raw`<p>The export lists the parameters $(s, c, t)$ of the best pair and its images. The number of exact (map pair, sign) among all of them is shown as “exact maps”; when the matrix is not identically 0, the ${kl("rickards_nullrate", "null rate")} says how informative a match is. Weak maps (class-equivariant only, orbit by orbit) are tried when no strong map matches; they never match exactly in this data.</p>`,
+    see: ["rickards_nullrate", "rickards_verdict"], source: "level_computations/intersections.py (strong_maps, match_tables)", reviewed: false,
+  },
+  rickards_nullrate: {
+    cat: "inv_rickards", title: "Null rate",
+    short: String.raw`The fraction of 200 seeded random shuffles of the observed entries that still match the predicted matrix exactly under some strong map pair and sign. A null rate of 0 means that no shuffle matches: the match says something beyond the freedom left by the maps.`,
+    see: ["rickards_maps"], source: "level_computations/intersections.py (null_rate)", reviewed: false,
+  },
+  rickards_norm: {
+    cat: "inv_rickards", title: "Normalisation ord_P or ord_q",
+    short: String.raw`$\mathrm{ord}_{\mathfrak P}$ is normalised by $\mathrm{ord}_{\mathfrak P}(\mathfrak P) = 1$, so $\mathrm{ord}_q = \mathrm{ord}_{\mathfrak P}/e$ for a prime $\mathfrak P$ of ramification index $e$ over $q$. When $q$ ramifies in $H$ ($e > 1$) both normalisations are compared, and the better one is kept for the verdict. All valuations are of J of the cycle, i.e. divided by the ${kl("cycle_factor", "cycle factor")} f.`,
+    see: ["rickards_verdict"], source: "investigations/h_rickards_intersections/run.py", reviewed: false,
+  },
+  rickards_levelB: {
+    cat: "inv_rickards", title: "Valuation sources",
+    short: String.raw`$\mathrm{ord}_{\mathfrak P} J$ is computed in the field $H$ in two independent ways: from the ${kl("lindep", "lindep")} polynomial, by locating an element $\rho \in H$ whose image in $\mathbb{Q}_{p^2}$ is $p^s \zeta J^k$ ($\mathrm{ord}_{\mathfrak P} J = \mathrm{ord}_{\mathfrak P}(\rho)/k$); and from the ${kl("in_field", "in-field")} element $x$ with $x = (J\zeta)^e$. The primes $\mathfrak P$ are those of PARI's idealprimedec, exported as $(q, \alpha)$ so that they can be rebuilt in any order.`,
+    body: String.raw`<p>The two sources agree at every prime for the 2,376 records that have both. 56 values rest on the lindep location only; 576 records have neither (their pairs were not recognized).</p>`,
+    see: ["in_field", "lindep", "rickards_selfcheck"], source: "investigations/h_rickards_intersections/run.py (observed, locate_lindep, in_field_valuations)", reviewed: false,
+  },
+  rickards_parity: {
+    cat: "inv_rickards", title: "Parities in the comparison",
+    short: String.raw`The conjecture is about $J_p(\tau_1, \tau_2)$; the parity ${kl("parity", "Jp")} $= J_{even} J_0 / J_{odd}$ plays its role here. The parities Jm, Je and Jo go through the same comparison as an exploration.`,
+    see: ["parity", "rickards_conjecture"], source: "", reviewed: false,
+  },
+  rickards_verdict: {
+    cat: "inv_rickards", title: "Verdict of a comparison",
+    short: String.raw`Per prime $\mathfrak P$ of $H$ above $q$: <b>exact</b> if a strong map pair matches every entry, <b>zero=zero</b> if observed and predicted are both identically 0, else <b>mismatch</b>. The verdict of the comparison is zero=zero when every prime is; otherwise the common verdict of the primes where the observed matrix is not 0 (<b>mixed</b> if they differ).`,
+    body: String.raw`<p>The summary of the run kept the best prime instead; for 24 comparisons at $q = p$ that read “zero” although another prime mismatches. The <b>shape</b> of a non-exact comparison says where the two sides agree under some map pair: “obs ⊂ pred” (equal wherever the observed value is not 0), “pred ⊂ obs”, “observed 0”, “predicted 0” or “neither”.</p>`,
+    see: ["rickards_maps", "rickards_norm"], source: "exporter/export_rickards.py (comparison_verdict)", reviewed: false,
+  },
+  rickards_qp: {
+    cat: "inv_rickards", title: "The case q = p",
+    short: String.raw`At $q = p$ the comparison uses $B$ itself and our stored embeddings, weighted by $\operatorname{sign}(\ell)\, v_p(\ell)$ ($b = 0$, Darmon–Vonk (39)–(40)) and by $\operatorname{sign}(\ell)(1 + v_p(\ell))$ ($b = 1$). No row matches exactly: where both sides are non-zero the observed value is $\pm\mathrm{Int}^p$ on part of the support, and for the pairs of 93 with 8 or 92 the observed $\pm1$ stands against $\mathrm{Int}^p = \pm 2$.`,
+    see: ["rickards_tier"], source: "results/REPORT.md (Rerun at P700)", reviewed: false,
+  },
+  rickards_step0: {
+    cat: "inv_rickards", title: "Step 0: calibration on Darmon–Vonk's tables",
+    short: String.raw`Before using our J values, the comparison code was run on the examples of Darmon–Vonk ${cite("dv21", "Tables 3.30, 3.32, 3.34")} (for $\mathrm{SL}_2(\mathbb{Z}[1/p])$): all 17 rows are reproduced. This fixes the sign convention ($I - I'$ against $J^+$; 4 rows need the swapped orientation) and the normalisation of the Newton slopes ($\mathrm{ord}_q$, or $\mathrm{ord}_{\mathfrak P}$ with $e = 2$ in 2 rows).`,
+    see: ["rickards_int"], source: "investigations/h_rickards_intersections/validate_dv.py", reviewed: false,
+  },
+  rickards_selfcheck: {
+    cat: "inv_rickards", title: "Check it yourself",
+    short: String.raw`Each comparison page gives three checks: in the page, $\pm M[\alpha(a)][\beta(b)]$ recomputed from the stored matrix and the images of the maps and compared with every observed entry; a plain PARI/GP script that rebuilds each prime $\mathfrak P = (q, \alpha)$ of $H$ and recomputes $\mathrm{ord}_{\mathfrak P} J = \mathrm{ord}_{\mathfrak P}(x)/(\mathrm{power}\cdot f)$ from the in-field element $x$ of the main database; and a gp script with Rickards' ${cite("qq")} that rebuilds the comparison order from the algebra $(a, b)$ and its basis and recomputes $\mathrm{Int}^q$ between the stored embeddings.`,
+    body: String.raw`<p>All three are run for every comparison before each release (tests/check_rickards_snippets.py): the in-page check agrees with the stored verdicts, every valuation is recovered, and every $\mathrm{Int}^q$ matrix is reproduced exactly (no random seed is involved once the order is given).</p>`,
+    see: ["rickards_maps", "rickards_levelB", "rickards_int"], source: "site/assets/rickards.js (jsCheck, gpValuationSnippet, gpIntSnippet)", reviewed: false,
+  },
   rising_model: {
-    cat: "investigations", title: "Hecke operators as discriminant rising",
+    cat: "inv_rising", title: "Hecke operators as discriminant rising",
     short: String.raw`For a prime $\ell \nmid 30$, the Hecke operator $T_\ell$ replaces the cycle of an ${kl("embeddings", "optimal embedding")} $\psi$ of $\mathcal{O}_D$ by the cycles of its $\ell + 1$ neighbours $\alpha\psi\alpha^{-1}$, $\alpha \in R$ of reduced norm $\ell$. The $1 + (D/\ell)$ neighbours that are again optimal for $\mathcal{O}_D$ are the ${kl("rising_narrow", "$[\mathfrak l]\psi$")}; the others are optimal for the order of conductor $\ell$, of discriminant $D\ell^2$, and form the ${kl("rising_fibre", "fibre")} of $\psi$. Hence $J(T_\ell\Delta_\psi) = \zeta \prod_{\psi' \in \mathrm{fibre}(\psi)} J(\Delta_{\psi'}) \prod_{\mathfrak l \mid \ell} J(\Delta_{[\mathfrak l]\psi})$ with $\zeta$ a root of unity.`,
     body: String.raw`<p>This is the classical action of $T_\ell$ on optimal embeddings, as for Heegner points. The investigation checks it numerically, for every stored Hecke-acted value, with the prediction computed exactly from the embeddings (${kl("rising_check", "the check")}). The conductor-$\ell$ factors are written on the stored classes of discriminant $D\ell^2$, with the ${kl("rising_orientation", "orientation convention")} of the stored cycles.</p>`,
     see: ["rising_fibre", "rising_narrow", "rising_orientation", "rising_check", "rising_side"], source: "investigations/z_hecke_eigenforms/reports/rising_discriminants.md", reviewed: false,
   },
   rising_fibre: {
-    cat: "investigations", title: "Fibre and unit index",
+    cat: "inv_rising", title: "Fibre and unit index",
     short: String.raw`The $\ell - (D/\ell)$ neighbours of $\psi$ that are optimal for $\mathcal{O}_{D\ell^2} = \mathbb{Z} + \ell\mathcal{O}_D$ are permuted by the units of $\mathcal{O}_D$ in orbits of size $u_\ell$, the least $k \ge 1$ with $\varepsilon^k \in \mathcal{O}_{D\ell^2}$ ($\varepsilon$ the generator of the norm-one units). Each orbit is one cycle of conductor $\ell$, so the fibre of $\psi$ has $(\ell - (D/\ell))/u_\ell$ classes, and the order of discriminant $D\ell^2$ has $\#\mathrm{emb}(D)\,(\ell - (D/\ell))/u_\ell$ optimal embeddings.`,
     body: String.raw`<p>Which stored embedding $\varphi$ of discriminant $D\ell^2$ is in the fibre of $\psi$ is decided exactly: it is when the reduced norm on the lattice of intertwiners $\{x \in R : x\,\psi(\ell\sqrt D) = \varphi(\sqrt{D\ell^2})\,x\}$ represents $\ell$. That norm is $g$ times a primitive binary quadratic form of discriminant $D$, so the question is an equivalence of forms.</p>`,
     see: ["rising_model", "rising_narrow"], source: "rising_dataset/scripts/fibre_table.py", reviewed: false,
   },
   rising_narrow: {
-    cat: "investigations", title: "Conductor-1 neighbours and the narrow class",
+    cat: "inv_rising", title: "Conductor-1 neighbours and the narrow class",
     short: String.raw`When $\ell$ splits in $\mathbb{Q}(\sqrt D)$, two neighbours of $\psi$ are again optimal for $\mathcal{O}_D$: $[\mathfrak l]\psi$ and $[\bar{\mathfrak l}]\psi$, where the narrow class group $\mathrm{Cl}^+(D)$ acts on the optimal embeddings; when $\ell$ ramifies there is one, $[\mathfrak l]\psi$; when $\ell$ is inert, none. $[\mathfrak l]\psi = \psi$ exactly when $\mathfrak l$ has a totally positive generator.`,
     body: String.raw`<p>The class is computed from the binary quadratic form of the intertwiner lattice of $\psi$ and $\psi'$, compared with the forms $(\ell, b, c)$ of the primes above $\ell$. For the exported discriminants $\mathrm{Cl}^+(D)$ is 1, $C_2$ or $C_2 \times C_2$ (168, 348).</p>`,
     see: ["rising_model", "rising_fibre"], source: "", reviewed: false,
   },
   rising_orientation: {
-    cat: "investigations", title: "Orientation of the stored conductor-ℓ cycles (u, q)",
+    cat: "inv_rising", title: "Orientation of the stored conductor-ℓ cycles (u, q)",
     short: String.raw`The stored cycle of an embedding $\varphi$ of discriminant $D\ell^2$ uses its own unit and the fixed point $\tau_\varphi$ on which $\varphi(\sqrt{D\ell^2})$ acts by the chosen square root in $\mathbb{Q}_{25}$; the Hecke translate of $\Delta_\psi$ uses the unit of $D$ and the point $\alpha\tau_\psi$. With $u = \pm1$ the relative direction of the units and $q = \sqrt{4D\ell^2}/(\ell\sqrt{4D}) = \pm1$, a fibre class $\varphi$ enters as $J(\Delta_\varphi)^{u}$ when $q = 1$, and as $J(\Delta_{\bar\varphi})^{-u}$ when $q = -1$.`,
     body: String.raw`<p>Reversing the unit inverts $J$; changing the fixed point does not: the piece $(\gamma_\varphi, \bar\tau_\varphi)$ is the reversed cycle of the conjugate embedding $\bar\varphi$. The point pages show, for $q = -1$, which fibre member each stored class comes from. $q$ depends on $\ell$ modulo 5 and on the model of $\mathbb{Q}_{25}$ of the run.</p>`,
     see: ["rising_fibre", "rising_check"], source: "rising_discriminants.md §5 (corrected 2026-12-09)", reviewed: false,
   },
   rising_side: {
-    cat: "investigations", title: "Hecke operator on the cycle or on the cocycle",
+    cat: "inv_rising", title: "Hecke operator on the cycle or on the cocycle",
     short: String.raw`$T_\ell$ can act on the cycle, $J(\varphi, T_\ell\Delta)$, or on the cocycle, $J(T_\ell\varphi, \Delta)$ (one more lift of the cocycle per prime). By Hecke equivariance the two agree up to the stored factor and a root of unity, so both decompose with the same constituents; for each cocycle-side value the page also reports the ratio of the two.`,
     see: ["rising_model", "rising_check"], source: "", reviewed: false,
   },
   rising_check: {
-    cat: "investigations", title: "The check of a Hecke-acted value",
+    cat: "inv_rising", title: "The check of a Hecke-acted value",
     short: String.raw`A value is <b>verified</b> when $J(T_\ell\Delta)$ divided by the predicted product of its constituents (with the stored factors normalized) is a root of unity to the full precision $5^{700}$, and the <b>control</b>, the same product with the conductor-$\ell$ exponents reversed, is not. When the control is a root of unity too (e.g. all $J^+$ of the pair are torsion) the point is <b>vacuous</b>; it <b>fails</b> when the quotient is not a root of unity.`,
     body: String.raw`<p>The prediction uses no $J$ value: the fibre and the conductor-1 neighbours come from the embeddings alone (${kl("rising_fibre", "fibre")}, ${kl("rising_narrow", "narrow class")}). This is ${kl("evidence", "numerical evidence")}.</p>`,
     see: ["rising_model", "rising_selfcheck"], source: "rising_dataset/scripts/verify_points.py", reviewed: false,
   },
   rising_selfcheck: {
-    cat: "investigations", title: "Check it yourself",
+    cat: "inv_rising", title: "Check it yourself",
     short: String.raw`Each point page gives the check three ways: a SageMath script that rebuilds every value in $\mathbb{Q}_5(g)$ and divides; the same computation in the page, with integers modulo $5^N$ (multiplication in $(\mathbb{Z}/5^N)[g]$, the valuation and the order of the quotient as a root of unity); and that integer-only check as plain Python, which also runs in the browser through Sagebrush (which has no unramified extensions of $\mathbb{Q}_p$).`,
     see: ["rising_check", "sage"], source: "", reviewed: false,
   },
   rising_source: {
-    cat: "investigations", title: "Sources of the Hecke-acted values",
+    cat: "inv_rising", title: "Sources of the Hecke-acted values",
     short: String.raw`<b>tierA</b>: a recomputation at precision 700 of the pairs among the discriminants 8, 53, 77, 93, for every cocycle and cycle embedding, both acting sides, $\ell \in \{7, 11, 13, 17, 23\}$, with the conductor-$\ell$ values. <b>prod</b>: the dataset of this investigation, at precision 700 for cocycle embedding 0: 14 pairs with cycle discriminants up to 348 (narrow class groups up to $C_2\times C_2$), every cycle embedding, all $7 \le \ell < 100$, on the cycle side, and for $D_{co} = 12, 53$ (and $93$ at $\ell \le 23$) on the cocycle side too. For 53_77 and 93_8 it adds $\ell = 19$ and $\ell \ge 29$ to Tier A.`,
     see: ["rising_model"], source: "", reviewed: false,
   },

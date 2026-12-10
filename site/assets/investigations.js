@@ -1,4 +1,5 @@
-// Index of the investigations: one card per entry of data/investigations/catalog.json.
+// Index of the investigations: one card per entry of data/investigations/catalog.json (written by exporter/inv_catalog.py;
+// stats_text is the one-line summary of each available investigation).
 import { getJSON, esc, renderFooter } from "./common.js";
 import { initKnowls } from "./knowl-ui.js";
 
@@ -8,8 +9,7 @@ async function main() {
   const cat = await getJSON("investigations/catalog.json");
   document.getElementById("cards").innerHTML = cat.investigations.map((x) => {
     const available = x.status === "available";
-    const stats = x.stats ? `${x.stats.points.toLocaleString("en")} Hecke-acted values · ${x.stats.pairs} pairs (D<sub>co</sub>, D<sub>cy</sub>) · ${
-      x.stats.verified.toLocaleString("en")} verified · triplet ${esc((x.triplet || "").replaceAll("_", "."))}` : "In preparation";
+    const stats = available && x.stats_text ? esc(x.stats_text) : "In preparation";
     return `<section class="card${available ? "" : " soon"}">
       <h2>${esc(x.title)}</h2>
       ${x.summary ? `<p>${esc(x.summary)}</p>` : ""}

@@ -24,14 +24,16 @@ BRANCH = "public"
 ALLOW = [
     ("README.public.md", "README.md"), ("SCHEMA.md", None), ("LICENSE", None), ("LICENSE-DATA.txt", None),
     ("CITATION.cff", None), ("RELEASING.md", None),
-    ("exporter/*.py", None), ("exporter/levels.json", None),
+    ("exporter/*.py", None), ("exporter/levels.json", None), ("exporter/rickards.json", None),
     ("scripts/build_site.py", None), ("scripts/package_release.py", None), ("scripts/make_public.py", None),
     ("scripts/make_pages.sh", None),
     ("tests/check_export.py", None), ("tests/check_knowls.py", None), ("tests/check_public.py", None),
     ("tests/check_rising_snippets.py", None), ("tests/rising_snippets.mjs", None),
+    ("tests/check_rickards_snippets.py", None), ("tests/rickards_snippets.mjs", None),
     ("tests/site_check.sh", None), ("tests/site_timings.py", None), ("tests/site_levels.py", None),
     ("site/*", None), ("site/**/*", None),
     ("results/check_export_*.json", None), ("results/site_selftest.json", None), ("results/check_rising_snippets.json", None),
+    ("results/check_rickards_snippets.json", None),
 ]
 PUBLIC_GITIGNORE = "build/\nlogs/\n__pycache__/\n*.pyc\n"
 

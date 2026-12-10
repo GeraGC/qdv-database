@@ -1,7 +1,8 @@
 // Browse page of the Hecke-rising investigation: filters kept in the URL, virtual table, copy of the Sage check.
 import { copyText, esc, renderFooter, perfMark } from "./common.js";
-import { initKnowls, kn, ki } from "./knowl-ui.js";
-import { getIndex, getPair, parsePoint, sageSnippet, statusBadge, RISING, ROOT } from "./rising.js";
+import { initKnowls, ki } from "./knowl-ui.js";
+import { browseTable, col, num, readURLState, rowsOf, selectColumn } from "./inv_common.js";
+import { getIndex, getPair, parsePoint, sageSnippet, statusBadge, RISING } from "./rising.js";
 
 const T0 = performance.now();
 
@@ -20,85 +21,9 @@ const FILTERS = [
   { key: "source", label: "Source", knowl: "rising_source" },
 ];
 
-const state = { filters: {}, search: "" };
-let table = null;
-let allRows = [];
-
-function readURL() {
-  const q = new URLSearchParams(location.search);
-  for (const f of FILTERS) if (q.has(f.key)) state.filters[f.key] = q.get(f.key);
-  state.search = q.get("q") || "";
-}
-
-function writeURL() {
-  const q = new URLSearchParams();
-  for (const [k, v] of Object.entries(state.filters)) if (v !== "") q.set(k, v);
-  if (state.search) q.set("q", state.search);
-  history.replaceState(null, "", `${location.pathname}${q.toString() ? "?" + q : ""}`);
-}
-
-function optionValues(f) {
-  if (f.values) return f.values.filter((v) => allRows.some((r) => r[f.key] === v));
-  const vals = [...new Set(allRows.map((r) => r[f.key]))].filter((v) => v !== null && v !== undefined);
-  return f.numeric ? vals.sort((a, b) => a - b) : vals.sort((a, b) => String(a).localeCompare(String(b), "en", { numeric: true }));
-}
-
-function buildFilters() {
-  const box = document.getElementById("filters");
-  box.innerHTML = "";
-  for (const f of FILTERS) {
-    const opts = optionValues(f);
-    const current = state.filters[f.key] ?? "";
-    box.insertAdjacentHTML("beforeend", `<div class="filter"><span>${kn(f.knowl, f.label)}</span><select data-key="${f.key}" aria-label="${esc(f.key)}">
-      <option value="">any</option>
-      ${opts.map((v) => `<option value="${esc(v)}"${String(v) === current ? " selected" : ""}>${esc(v)}</option>`).join("")}
-    </select></div>`);
-  }
-  box.insertAdjacentHTML("beforeend", `<div class="filter"><span>${kn("label", "Label contains")}</span>
-    <input type="search" id="search" placeholder="e.g. 53.77-0." value="${esc(state.search)}" aria-label="label contains"></div>`);
-  box.querySelectorAll("select").forEach((s) => s.addEventListener("change", () => {
-    state.filters[s.dataset.key] = s.value;
-    if (s.value === "") delete state.filters[s.dataset.key];
-    applyFilters();
-  }));
-  let timer = null;
-  document.getElementById("search").addEventListener("input", (e) => {
-    state.search = e.target.value.trim();
-    clearTimeout(timer);
-    timer = setTimeout(applyFilters, 120);
-  });
-}
-
-function rowMatches(r) {
-  for (const [k, v] of Object.entries(state.filters)) if (String(r[k]) !== v) return false;
-  return !state.search || r.label.includes(state.search);
-}
-
-function applyFilters() {
-  table.setFilter(rowMatches);
-  writeURL();
-}
-
-function updateStatus() {
-  const shown = allRows.filter(rowMatches);
-  const counts = {};
-  for (const r of shown) counts[r.status] = (counts[r.status] || 0) + 1;
-  document.getElementById("status").textContent =
-    `Showing ${shown.length.toLocaleString("en")} of ${allRows.length.toLocaleString("en")} Hecke-acted values`;
-  document.getElementById("breakdown").innerHTML = Object.entries(counts).map(([k, n]) => `${statusBadge(k)} ${n}`).join(" ");
-  document.getElementById("perf").dataset.rows = String(shown.length);
-}
-
-function col(name, field, knowl, opts = {}) {
-  const { html, ...rest } = opts;
-  return { title: `${html || esc(name)}${knowl ? ki(knowl) : ""}`, titleDownload: name, field, ...rest };
-}
-
-const num = { hozAlign: "right", sorter: "number" };
-
 function columns() {
   return [
-    { formatter: "rowSelection", titleFormatter: "rowSelection", hozAlign: "center", headerSort: false, width: 34, download: false },
+    selectColumn(),
     col("Label", "label", "label", { frozen: true, width: 230,
       formatter: (c) => `<a class="lbl" href="${RISING}point.html?label=${encodeURIComponent(c.getValue())}">${esc(c.getValue())}</a>` }),
     col("Acting on", "side", "rising_side", { width: 98 }),
@@ -144,36 +69,15 @@ async function copyMany(rows) {
 async function main() {
   initKnowls();
   renderFooter();
-  readURL();
+  const state = readURLState(FILTERS);
   const idx = await getIndex();
   perfMark("fetch_index_ms", T0);
-  allRows = idx.rows.map((r) => {
-    const o = Object.fromEntries(idx.columns.map((c, n) => [c, r[n]]));
-    o.pair = `${o.Dco}_${o.Dcy}`;
-    return o;
+  const rows = rowsOf(idx).map((o) => ({ ...o, pair: `${o.Dco}_${o.Dcy}` }));
+  browseTable({
+    rows, columns: columns(), filters: FILTERS, state, noun: "Hecke-acted values", badge: statusBadge, statusKey: "status",
+    placeholder: "No values match the filters", searchPlaceholder: "e.g. 53.77-0.", csvName: "hecke_rising.csv",
+    copyRow, copyMany, onReady: () => perfMark("ready_ms", T0),
   });
-  buildFilters();
-  table = new Tabulator("#table", {
-    data: allRows, index: "label", height: "min(72vh, 900px)", layout: "fitData", renderVertical: "virtual",
-    selectableRows: true, selectableRowsRangeMode: "click", columns: columns(),
-    placeholder: "No values match the filters",
-  });
-  table.on("tableBuilt", () => { table.setFilter(rowMatches); updateStatus(); perfMark("ready_ms", T0); });
-  table.on("dataFiltered", () => setTimeout(updateStatus, 0));
-  table.on("rowSelectionChanged", (data) => {
-    const b = document.getElementById("copy-selected");
-    b.disabled = data.length === 0;
-    b.textContent = data.length ? `Copy ${data.length} selected as Sage` : "Copy selected as Sage";
-  });
-  table.on("rowDblClick", (e, row) => { if (e.ctrlKey || e.metaKey) copyRow(row.getData()); });
-  table.on("cellDblClick", (e, cell) => {
-    if (e.ctrlKey || e.metaKey) return;
-    const v = cell.getValue();
-    if (v !== null && v !== undefined && cell.getColumn().getField()) copyText(() => String(v), `“${v}”`);
-  });
-  document.getElementById("reset").addEventListener("click", () => { state.filters = {}; state.search = ""; buildFilters(); applyFilters(); });
-  document.getElementById("copy-selected").addEventListener("click", () => copyMany(table.getSelectedData()));
-  document.getElementById("csv").addEventListener("click", () => table.download("csv", "hecke_rising.csv", { delimiter: "," }, "active"));
 }
 
 main().catch((e) => {

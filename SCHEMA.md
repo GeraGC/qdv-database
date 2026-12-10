@@ -259,7 +259,10 @@ The manifest of each run adds the sha256 of every input file.
 Each investigation has its own schema version (`schema_version`, independent of the J values) and its own folder.
 
 `investigations/catalog.json`: `{schema_version, updated, investigations: [{id, title, status ("available" |
-"in preparation"), page, summary, stats, triplet}]}`.
+"in preparation"), page, summary, stats, stats_text, triplet}]}`, written by `exporter/inv_catalog.py`: every
+investigation exporter merges its own entry (by id) and keeps the others; the investigations without an export are
+placeholders with only `{id, title, status: "in preparation"}`. `stats_text` is the one-line summary shown on
+`investigations.html`.
 
 ### Hecke operators as discriminant rising (`investigations/z_rising/`, written by `exporter/export_rising.py`)
 
@@ -272,7 +275,7 @@ cocycle), with i the cocycle embedding and j the cycle embedding. A constituent:
 disc = D (conductor 1; the same label as in the J values when the pair is there) or D l^2 (conductor l), and k the
 optimal embedding of that discriminant (the order of `Precomputed_data/embeddings.json`).
 
-**`meta.json`**: `{schema_version, id, title, triplet, stats: {points, pairs, primes, verified, vacuous, fails,
+**`meta.json`**: `{schema_version, id, title, triplet, precision, stats: {points, pairs, primes, verified, vacuous, fails,
 constituents}, examples: [{title, label, note}], pairs: [{Dco, D, n_points, file, bytes}], provenance: {exported, host,
 sources, inputs_sha256, code}}`.
 
@@ -305,3 +308,46 @@ the production points (cocycle embedding 0, l = 19 and l >= 29).
 The point pages build the three checks (Sage script, integer-only Python, in-page check) from these records with
 `site/assets/rising.js`; `tests/check_rising_snippets.py` runs all three for every point.
 
+
+### q-adic valuations and Rickards' intersection numbers (`investigations/h_rickards/`, written by `exporter/export_rickards.py`)
+
+The P700 run of investigation (h) (`rickards_intersections_P700.sobj`, pinned by sha256 in `exporter/rickards.json`),
+triplets 5.6.1 and 3.10.1. The exporter recomputes the predicted side in gp (seed 0, the calls of the run), the primes
+of H and the in-field valuations, and fails unless they equal the stored results and the headline numbers of the
+investigation REPORT.
+
+**Labels.** A comparison: `<p.D.N>-<Dco>.<Dcy>-q<q>[e]-J<parity>[-b0]`: `e` for the Eichler order of level q in the
+swap algebra (q | D), `-b0` for the weight b = 0 at q = p (b = 1 has no suffix). A comparison algebra without optimal
+embeddings of Dco or Dcy has no parity part (`5.6.1-8.77-q3e`). A record is the main-database point
+`<p.D.N>-<Dco>.<Dcy>-<a>.<b>-J<parity>`.
+
+**Tiers.** `core-hyp`: q coprime to D p Dco Dcy and gcd(Dco, Dcy) = 1 (the hypotheses of Conj. 3.27); `core-outside`:
+the algebra of discriminant D p q otherwise; `exploratory`: q | D (swap algebra D p / q, and its Eichler order);
+`diagnostics`: q = p.
+
+**Verdict of a comparison** (recomputed per prime; the summary of the run keeps the best prime): per prime of H above
+q the better normalisation (ord_P or ord_q = ord_P / e); `zero=zero` if observed and Int^q are identically 0 at every
+prime, else the verdict (`exact` / `weak` / `mismatch`) at the primes where the observed matrix is not 0, `mixed` if
+they differ.
+
+**`meta.json`**: `{schema_version, id, title, precision, triplets, stats (headline numbers, by_tier), examples: [{title,
+label, note}], step0 (validate_dv.json summary: the rows of Darmon-Vonk Tables 3.30, 3.32, 3.34), pairs: [{triplet,
+Dco, Dcy, file, bytes, comparisons}], provenance: {exported, host, results, results_sha256, run (metadata of the run:
+commits, Q-Quadratic, gp version and seed, hashes), validate_dv_sha256, gp_recomputed, code}, problems}`.
+
+**`index.json`**: column-wise, one row per comparison: `label, triplet, Dco, Dcy, q, variant ("main" | "eichler"),
+case ("core" | "q|D" | "q|D-eichler" | "q=p"), tier, parity, b, verdict, norm, n_primes, ef ("n×(e,f)" per kind of
+prime of H above q), primes_nonzero, primes_exact, entries, mismatches, n_exact, n_maps, null_rate, obs_values,
+pred_values, shape ("exact" | "zero=zero" | "obs ⊂ pred" | "pred ⊂ obs" | "observed 0" | "predicted 0" | "neither"),
+split, split_clause, coverage (records with valuations / records of the parity), level_b (sources of the valuations)`.
+
+**`pairs/<level>_<Dco>_<Dcy>.json`**: `{triplet, p, D, N, Dco, Dcy, precision, session, H, H_degree, primes,
+cocycle_embs, cycle_embs, factors {"a.b": f}, sc_labels (as in the J values), our_tables {Dco|Dcy: {labels, h,
+positions}}, prime_ideals {q: [{e, f, alpha}]} (P = (q, alpha), alpha in the power basis of H, in the order of the run),
+split_clause, comparisons {label ("q" | "q:eichler"): {q, variant, case, tier, split, ramified, oriented,
+divides_discs, tables {Dco|Dcy: {labels, h, rows (Q-Quadratic embeddings), forms, mult, flat}}, M {b: Int^q},
+results {parity: {b: {label, verdict, rows: [{prime, e, norm, verdict, nonzero, V {"a.b": ord}, exact, mismatches,
+entries, sign, params1, params2, images1, images2, n_exact, n_maps, on_V, on_M, null_rate, weak}]}}}}, records: [{label,
+emb, cyc, parity, f, v_J, source, lindep, in_field, certificate, location, both_sources, agree, V {q: [ord_P / f per
+prime]}}]}`. `images1[a]` and `images2[b]` are flat indices of M (`flat` gives their (row, position)), so that
+V[a.b] = sign · M[images1[a]][images2[b]] on an exact row.

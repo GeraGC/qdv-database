@@ -5,7 +5,7 @@
 // tests/check_rising_snippets.py. Node only (no browser): rising.js needs fetch only for loading, not used here.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { sageSnippet, pythonSnippet, jsCheck } from "../site/assets/rising.js";
+import { sageSnippet, pythonSnippet, jsCheck, pointLabel } from "../site/assets/rising.js";
 
 const [data, out] = process.argv.slice(2);
 const dir = join(data, "investigations/z_rising/pairs");
@@ -15,7 +15,7 @@ const js = [];
 for (const f of readdirSync(dir).sort()) {
   const pair = JSON.parse(readFileSync(join(dir, f), "utf8"));
   for (const pt of pair.points) {
-    const label = `5.6.1-${pair.Dco}.${pair.D}-${pt.i}.${pt.e}-Jp-T${pt.l}${pt.side === "cocycle" ? "c" : ""}`;
+    const label = pointLabel(pair, pt.side, pt.i, pt.e, pt.l);
     writeFileSync(join(out, "sage", `${label}.sage`), sageSnippet(pair, pt, label));
     writeFileSync(join(out, "python", `${label}.py`), pythonSnippet(pair, pt, label));
     const t = performance.now();

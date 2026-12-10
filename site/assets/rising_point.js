@@ -1,7 +1,8 @@
-// Page of one Hecke-acted value: investigations/rising/point.html?label=5.6.1-Dco.D-i.j-Jp-T<l>[c]
+// Page of one Hecke-acted value: investigations/rising/point.html?label=p.D.N-Dco.D-i.j-Jp-T<l>[c]
 import { getCatalog, copyText, esc, tex, padicTex, shortDigits, renderFooter, perfMark } from "./common.js";
 import { initKnowls, kn, ki } from "./knowl-ui.js";
-import { getPair, getMeta, parsePoint, constituents, sageSnippet, pythonSnippet, jsCheck, sagebrushLink, expTex,
+import { triplet, wireTabs, wireHighlight } from "./inv_common.js";
+import { getPair, getMeta, parsePoint, pointLabel, constituents, sageSnippet, pythonSnippet, jsCheck, sagebrushLink, expTex,
   statusBadge, KIND, quatTex, RISING, ROOT } from "./rising.js";
 
 const T0 = performance.now();
@@ -79,7 +80,7 @@ function sectionChecks(pair, pt, cs) {
   <h2>Checks${ki("rising_check")}</h2>
   <div class="kv">
     <div>decomposition</div><div>${statusBadge(pt.status)} J(T)/∏ is ${pt.zeta_order ? `a root of unity of order ${pt.zeta_order}` : "<b>not</b> a root of unity"},
-      to the full precision (5<sup>${pt.J.prec}</sup>)</div>
+      to the full precision (${pair.padic_field.p}<sup>${pt.J.prec}</sup>)</div>
     <div>${kn("rising_check", "control")}</div><div>${pt.control_vacuous ? "vacuous: the product with the conductor-ℓ exponents reversed is a root of unity too" :
       "the product with the conductor-ℓ exponents reversed is not a root of unity"}</div>
     <div>fibre size</div><div>(ℓ − (D/ℓ)) / u<sub>ℓ</sub> = (${pt.l} − (${kr})) / ${pt.u_l} = ${pt.fibre}; classes in the product: ${nl} ${nl === pt.fibre ? "✓" : "✗"}</div>
@@ -99,7 +100,7 @@ function sectionValue(pair, pt) {
   <details><summary>All digits</summary>${pt.J.u.map((x, k) => `<p class="small muted">u<sub>${k}</sub></p><div class="bigval">${esc(x)}</div>`).join("")}</details>`;
 }
 
-function sectionCheck() {
+function sectionCheck(p) {
   return `
   <h2 id="check">Check it yourself!${ki("rising_selfcheck")}</h2>
   <div class="tabs" role="tablist">
@@ -112,8 +113,8 @@ function sectionCheck() {
     <button class="btn" id="copy-sage2">Copy</button>
     <pre class="bigval" id="sage-code"></pre></div>
   <div class="tabpane" data-pane="run" hidden>
-    <p class="small">The same check in this page, with integers modulo 5<sup>N</sup> (no p-adic library): multiplication in
-      ℤ/5<sup>N</sup>[g], the valuation, and the order of the quotient as a root of unity.</p>
+    <p class="small">The same check in this page, with integers modulo ${p}<sup>N</sup> (no p-adic library): multiplication in
+      ℤ/${p}<sup>N</sup>[g], the valuation, and the order of the quotient as a root of unity.</p>
     <button class="btn primary" id="run-check">Run the check</button>
     <div class="kv" id="run-out"></div></div>
   <div class="tabpane" data-pane="python" hidden>
@@ -124,13 +125,13 @@ function sectionCheck() {
 }
 
 async function sectionRelated(pair, pt, catalog) {
-  const L = (side, i, e, l) => `5.6.1-${pair.Dco}.${pair.D}-${i}.${e}-Jp-T${l}${side === "cocycle" ? "c" : ""}`;
+  const L = (side, i, e, l) => pointLabel(pair, side, i, e, l);
   const has = (side, i, e, l) => pair.points.some((x) => x.side === side && x.i === i && x.e === e && x.l === l);
   const link = (lab, text) => `<a href="${RISING}point.html?label=${encodeURIComponent(lab)}">${text}</a>`;
   const ells = [...new Set(pair.points.filter((x) => x.side === pt.side && x.i === pt.i && x.e === pt.e).map((x) => x.l))].sort((a, b) => a - b);
   const embs = [...new Set(pair.points.filter((x) => x.side === pt.side && x.i === pt.i && x.l === pt.l).map((x) => x.e))].sort((a, b) => a - b);
   const other = pt.side === "cycle" ? "cocycle" : "cycle";
-  const mainPairs = catalog.kinds.jvalues.levels["5_6_1"].pairs;
+  const mainPairs = catalog.kinds.jvalues.levels[pair.triplet]?.pairs || [];
   const swapped = mainPairs.some((x) => x.Dco === pair.D && x.Dcy === pair.Dco);
   return `
   <h2>Related</h2>
@@ -139,8 +140,8 @@ async function sectionRelated(pair, pt, catalog) {
     <div>other cycle embeddings</div><div>${embs.map((e) => (e === pt.e ? `<b>${e}</b>` : link(L(pt.side, pt.i, e, pt.l), e))).join(" · ")}</div>
     <div>Hecke operator on the ${other}</div><div>${has(other, pt.i, pt.e, pt.l) ? link(L(other, pt.i, pt.e, pt.l), L(other, pt.i, pt.e, pt.l)) : '<span class="muted">not computed</span>'}</div>
     <div>this pair</div><div><a href="${RISING}browse.html?pair=${pair.Dco}_${pair.D}">all ${pair.points.length} values of (${pair.Dco}, ${pair.D})</a></div>
-    <div>main database</div><div><a href="${ROOT}jvalues.html?triplet=5_6_1&Dco=${pair.Dco}&Dcy=${pair.D}">J values of (${pair.Dco}, ${pair.D})</a>${
-      swapped ? ` · <a href="${ROOT}jvalues.html?triplet=5_6_1&Dco=${pair.D}&Dcy=${pair.Dco}">swapped pair</a>` : ""}</div>
+    <div>main database</div><div><a href="${ROOT}jvalues.html?triplet=${pair.triplet}&Dco=${pair.Dco}&Dcy=${pair.D}">J values of (${pair.Dco}, ${pair.D})</a>${
+      swapped ? ` · <a href="${ROOT}jvalues.html?triplet=${pair.triplet}&Dco=${pair.D}&Dcy=${pair.Dco}">swapped pair</a>` : ""}</div>
   </div>`;
 }
 
@@ -164,7 +165,7 @@ function properties(pair, pt) {
   <aside class="props">
     <h2>Properties</h2>
     <dl>
-      <dt>${kn("triplet", "triplet")}</dt><dd>5.6.1</dd>
+      <dt>${kn("triplet", "triplet")}</dt><dd>${triplet(pair.triplet).dot}</dd>
       <dt>${kn("discriminants", "D<sub>co</sub>")}</dt><dd>${pair.Dco} (embedding ${pt.i})</dd>
       <dt>${kn("discriminants", "D<sub>cy</sub>")}</dt><dd>${pair.D} (embedding ${pt.e})</dd>
       <dt>${kn("rising_side", "acting on")}</dt><dd>the ${pt.side}</dd>
@@ -176,24 +177,9 @@ function properties(pair, pt) {
       <dt>${kn("rising_orientation", "u, q")}</dt><dd>${pt.u}, ${pt.q}</dd>
       <dt>${kn("rising_check", "ζ")}</dt><dd>${pt.zeta_order ? `order ${pt.zeta_order}` : "–"}</dd>
       <dt>${kn("rising_check", "check")}</dt><dd>${statusBadge(pt.status)}</dd>
-      <dt>${kn("padic_field", "precision")}</dt><dd>O(5<sup>${pt.J.prec}</sup>)</dd>
+      <dt>${kn("padic_field", "precision")}</dt><dd>O(${pair.padic_field.p}<sup>${pt.J.prec}</sup>)</dd>
     </dl>
   </aside>`;
-}
-
-function wireTabs(root) {
-  root.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
-    root.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
-    root.querySelectorAll(".tabpane").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.tab; });
-  }));
-}
-
-function wireHighlight(root) {
-  // hovering a constituent row highlights it (and vice versa from the formula is not possible with KaTeX output)
-  root.querySelectorAll("tr[data-k]").forEach((tr) => {
-    tr.addEventListener("mouseenter", () => tr.classList.add("hl"));
-    tr.addEventListener("mouseleave", () => tr.classList.remove("hl"));
-  });
 }
 
 async function main() {
@@ -211,7 +197,7 @@ async function main() {
   if (!pt) throw new Error(`no value ${label}`);
   document.title = `Hecke-acted value ${label}`;
   const cs = constituents(pair, pt);
-  IN_MAIN = catalog.kinds.jvalues.levels["5_6_1"].pairs.some((x) => x.Dco === pair.Dco && x.Dcy === pair.D);
+  IN_MAIN = (catalog.kinds.jvalues.levels[pair.triplet]?.pairs || []).some((x) => x.Dco === pair.Dco && x.Dcy === pair.D);
   mainEl.innerHTML = `
     <p class="crumbs"><a href="${ROOT}investigations.html">Investigations</a> › <a href="${RISING}">Hecke operators as discriminant rising</a> ›
       <a href="${RISING}browse.html?pair=${pair.Dco}_${pair.D}">${pair.Dco}_${pair.D}</a> › ${esc(label)}</p>
@@ -221,7 +207,7 @@ async function main() {
       <button class="btn" id="copy-label">Copy label</button>
     </div>
     <p class="muted">The value of the cocycle of discriminant ${pair.Dco} (embedding ${pt.i}) at the cycle of discriminant ${pair.D}
-      (embedding ψ<sub>${pt.e}</sub>), with the Hecke operator T<sub>${pt.l}</sub> acting on the ${pt.side}; triplet 5.6.1, parity J<sup>+</sup>.</p>
+      (embedding ψ<sub>${pt.e}</sub>), with the Hecke operator T<sub>${pt.l}</sub> acting on the ${pt.side}; triplet ${triplet(pair.triplet).dot}, parity J<sup>+</sup>.</p>
     <div class="layout">
       <div>
         <h2>Decomposition${ki("rising_model")}</h2>
@@ -233,7 +219,7 @@ async function main() {
         ${constituentTables(pair, pt, cs)}
         ${sectionChecks(pair, pt, cs)}
         ${sectionValue(pair, pt)}
-        ${sectionCheck()}
+        ${sectionCheck(pair.padic_field.p)}
         ${await sectionRelated(pair, pt, catalog)}
         ${sectionProvenance(pair, pt, meta)}
       </div>
@@ -258,7 +244,7 @@ async function main() {
     document.getElementById("run-out").innerHTML = `
       <div>valuation</div><div>${r.valuation} ${r.valuation === 0 ? "✓" : "✗"}</div>
       <div>root of unity</div><div>${r.order ? `yes, of order ${r.order} ✓` : "no ✗"} (stored: ${pt.zeta_order ?? "none"})</div>
-      <div>digits</div><div>modulo 5<sup>${r.digits}</sup> · ${ms.toFixed(0)} ms</div>`;
+      <div>digits</div><div>modulo ${pair.padic_field.p}<sup>${r.digits}</sup> · ${ms.toFixed(0)} ms</div>`;
   });
   sagebrushLink(py).then((u) => { document.getElementById("sagebrush").href = u; })
     .catch(() => { document.getElementById("sagebrush").replaceWith("(this browser cannot build the Sagebrush link)"); });

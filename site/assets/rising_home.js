@@ -2,7 +2,8 @@
 // examples, how it was computed.
 import { esc, tex, renderFooter } from "./common.js";
 import { initKnowls, kn, ki } from "./knowl-ui.js";
-import { getMeta, getIndex, RISING, ROOT } from "./rising.js";
+import { frontMatter, rowsOf, triplet, wireFrontMatter } from "./inv_common.js";
+import { getMeta, getIndex, RISING, ROOT, BASE } from "./rising.js";
 
 export const CL = "#1f5fbf"; // conductor-l part
 export const C1 = "#b25e00"; // conductor-1 part
@@ -11,19 +12,16 @@ const FORMULA = `J(T_\\ell\\Delta_\\psi) \\;=\\; \\zeta\\cdot
   \\textcolor{${CL}}{\\underbrace{\\prod_{\\psi'\\in\\mathrm{fibre}(\\psi)} J(\\Delta_{\\psi'})}_{\\text{conductor } \\ell}}\\;\\cdot\\;
   \\textcolor{${C1}}{\\underbrace{\\prod_{\\mathfrak l\\mid \\ell} J(\\Delta_{[\\mathfrak l]\\psi})}_{\\text{conductor } 1}}`;
 
-function row(idx, label) {
-  const c = idx.columns;
-  const r = idx.rows.find((x) => x[0] === label);
-  return r ? Object.fromEntries(c.map((k, n) => [k, r[n]])) : null;
-}
 
 async function main() {
   initKnowls();
   renderFooter();
   const [meta, idx] = await Promise.all([getMeta(), getIndex()]);
   const s = meta.stats;
+  const T = triplet(meta.triplet);
+  const byLabel = new Map(rowsOf(idx).map((r) => [r.label, r]));
   const examples = meta.examples.filter((x) => x.label).map((x) => {
-    const r = row(idx, x.label);
+    const r = byLabel.get(x.label);
     const desc = r ? `D<sub>co</sub> = ${r.Dco}, D<sub>cy</sub> = ${r.Dcy}, T<sub>${r.ell}</sub> on the ${r.side}; ℓ ${r.ell_in_K}
       in ℚ(√${r.Dcy}); fibre of ${r.fibre} class${r.fibre > 1 ? "es" : ""}` : "";
     return `<a class="card example" href="${RISING}point.html?label=${encodeURIComponent(x.label)}">
@@ -40,11 +38,11 @@ async function main() {
     by the neighbours.</p>
 
   <h2>The model${ki("rising_model")}</h2>
-  <p>Triplet ${kn("triplet", "(p, D, N) = (5, 6, 1)")}: the maximal order R of the quaternion algebra of discriminant 6, and the
-    5-arithmetic group Γ = R[1/5]<sup>1</sup>. An ${kn("embeddings", "optimal embedding")} ψ of the order of discriminant D gives a cycle
-    Δ<sub>ψ</sub>, and the cocycle of discriminant D<sub>co</sub> gives the value J(Δ<sub>ψ</sub>) ∈ ℚ<sub>25</sub>
+  <p>Triplet ${kn("triplet", `(p, D, N) = (${T.p}, ${T.D}, ${T.N})`)}: the maximal order R of the quaternion algebra of discriminant ${T.D}, and the
+    ${T.p}-arithmetic group Γ = R[1/${T.p}]<sup>1</sup>. An ${kn("embeddings", "optimal embedding")} ψ of the order of discriminant D gives a cycle
+    Δ<sub>ψ</sub>, and the cocycle of discriminant D<sub>co</sub> gives the value J(Δ<sub>ψ</sub>) ∈ ℚ<sub>${T.p * T.p}</sub>
     (the values of the main database, ${kn("parity", "parity")} J<sup>+</sup>).</p>
-  <p>For a prime ℓ ∤ 30, T<sub>ℓ</sub> replaces ψ by its ℓ + 1 neighbours αψα<sup>−1</sup>, with α ∈ R of reduced norm ℓ:</p>
+  <p>For a prime ℓ ∤ ${T.pD}, T<sub>ℓ</sub> replaces ψ by its ℓ + 1 neighbours αψα<sup>−1</sup>, with α ∈ R of reduced norm ℓ:</p>
   <ul>
     <li><strong style="color:${C1}">1 + (D/ℓ) neighbours</strong> are again optimal for 𝒪<sub>D</sub>: they are
       [𝔩]ψ for the primes 𝔩 | ℓ, acting through the ${kn("rising_narrow", "narrow class group")};</li>
@@ -74,7 +72,7 @@ async function main() {
 
   <h2>How it was computed${ki("rising_check")}</h2>
   <ul>
-    <li>The J values are computed at precision 5<sup>700</sup>: the Hecke-acted ones on both sides, and the values of every
+    <li>The J values are computed at precision ${T.p}<sup>${meta.precision}</sup>: the Hecke-acted ones on both sides, and the values of every
       optimal embedding of discriminant Dℓ² with the same cocycle.</li>
     <li>The prediction uses no J value. Which classes form the fibre of ψ, and which [𝔩]ψ occur, is decided exactly
       from the embeddings: an embedding φ is a T<sub>ℓ</sub>-neighbour of ψ when the reduced norm on the lattice of
@@ -85,9 +83,10 @@ async function main() {
     <li>Status: ${kn("evidence", "numerical evidence")}; the decomposition is the classical action of T<sub>ℓ</sub> on optimal
       embeddings, not proved here for these cycles.</li>
   </ul>
-  <p class="small muted">Data: ${esc(meta.provenance.sources.join(", "))}; exported ${esc(meta.provenance.exported)}.
-    Format: SCHEMA.md, “Investigations”.</p>`;
+  <p class="small muted">Data sources: ${esc(meta.provenance.sources.join(", "))} (${kn("rising_source", "what they are")}).</p>
+  ${await frontMatter(meta, BASE, "Hecke operators as discriminant rising")}`;
   tex(document.getElementById("formula"), FORMULA, true);
+  wireFrontMatter(idx, "hecke_rising.csv");
 }
 
 main().catch((e) => {

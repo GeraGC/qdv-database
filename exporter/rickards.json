@@ -1,0 +1,24 @@
+{
+ "description": "Input of exporter/export_rickards.py (investigation (h), q-adic valuations against Rickards' intersection numbers): the P700 run of 2026-11-18 only (user decision 2026-12-09: no P200 data). The sha256 pins the results file; expected are the headline numbers of the investigation REPORT, section 'Rerun at P700', which the export must reproduce.",
+ "results": "investigations/h_rickards_intersections/results/rickards_intersections_P700.sobj",
+ "results_sha256": "2d471895a3f3249c064b35fd66a0213f0206c6dacbb94ae86480b62841bca607",
+ "validate_dv": "investigations/h_rickards_intersections/results/validate_dv.json",
+ "precision": 700,
+ "expected": {
+  "comparisons": 1882,
+  "no_embeddings_labels": 90,
+  "core_hyp_nonzero_rows": 96,
+  "core_hyp_nonzero_cases": 30,
+  "core_hyp_nonzero_primes": [
+   31,
+   41,
+   47,
+   59,
+   71
+  ],
+  "core_hyp_zero_cases": 226,
+  "core_hyp_one_sided_cases": 0,
+  "records": 3008,
+  "doubly_certified": 2376
+ }
+}

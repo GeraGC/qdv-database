@@ -1,11 +1,12 @@
 // Shared code of the investigation "Hecke operators as discriminant rising" (investigations/rising/*.html): labels, data, the Sage
 // snippet of a point, the integer-only check (Python, also run by Sagebrush) and the same check in the page (BigInt).
 // Data files: data/investigations/z_rising/{index,meta}.json and pairs/<Dco>_<D>.json (SCHEMA.md, "Investigations").
-import { getJSON, esc, ROOT } from "./common.js";
+import { getJSON, ROOT } from "./common.js";
+import { badgeFor, sagebrushLink, quatTex } from "./inv_common.js";
 
 /** The folder of the pages of this investigation (index, browse, point, value). */
 export const RISING = ROOT + "investigations/rising/";
-export { ROOT };
+export { ROOT, sagebrushLink, quatTex };
 
 export const BASE = "investigations/z_rising/";
 export const getMeta = () => getJSON(BASE + "meta.json");
@@ -15,18 +16,22 @@ export const getPair = (Dco, D) => getJSON(`${BASE}pairs/${Dco}_${D}.json`);
 const POINT_RE = /^(\d+)\.(\d+)\.(\d+)-(\d+)\.(\d+)-(\d+)\.(\d+)-Jp-T(\d+)(c?)$/;
 const VALUE_RE = /^(\d+)\.(\d+)\.(\d+)-(\d+)\.(\d+)-(\d+)\.(\d+)-Jp$/;
 
-/** "5.6.1-53.77-0.3-Jp-T7c" -> {Dco, D, i, e, l, side}; null if malformed. */
+/** "5.6.1-53.77-0.3-Jp-T7c" -> {triplet, Dco, D, i, e, l, side}; null if malformed. */
 export function parsePoint(label) {
   const m = POINT_RE.exec(label || "");
   if (!m) return null;
-  return { Dco: +m[4], D: +m[5], i: +m[6], e: +m[7], l: +m[8], side: m[9] ? "cocycle" : "cycle" };
+  return { triplet: `${m[1]}_${m[2]}_${m[3]}`, Dco: +m[4], D: +m[5], i: +m[6], e: +m[7], l: +m[8], side: m[9] ? "cocycle" : "cycle" };
 }
 
-/** "5.6.1-53.3773-0.5-Jp" -> {Dco, disc, i, k}. */
+/** "5.6.1-53.3773-0.5-Jp" -> {triplet, Dco, disc, i, k}. */
 export function parseValue(label) {
   const m = VALUE_RE.exec(label || "");
-  return m ? { Dco: +m[4], disc: +m[5], i: +m[6], k: +m[7] } : null;
+  return m ? { triplet: `${m[1]}_${m[2]}_${m[3]}`, Dco: +m[4], disc: +m[5], i: +m[6], k: +m[7] } : null;
 }
+
+/** The label of a Hecke-acted value of a pair file: p.D.N-Dco.D-i.e-Jp-T<l>[c]. */
+export const pointLabel = (pair, side, i, e, l) =>
+  `${pair.triplet.replaceAll("_", ".")}-${pair.Dco}.${pair.D}-${i}.${e}-Jp-T${l}${side === "cocycle" ? "c" : ""}`;
 
 export const KIND = { 1: "split", "-1": "inert", 0: "ramified" };
 
@@ -162,38 +167,7 @@ export function jsCheck(pair, pt) {
   return { valuation: Number(val), order: order ?? null, digits: N };
 }
 
-/** "Open in Sagebrush": the Python check as a one-cell notebook link (raw deflate + base64url; nothing runs on open). */
-export async function sagebrushLink(code) {
-  const data = new TextEncoder().encode(JSON.stringify([code]));
-  const cs = new CompressionStream("deflate-raw");
-  const buf = await new Response(new Blob([data]).stream().pipeThrough(cs)).arrayBuffer();
-  let bin = "";
-  new Uint8Array(buf).forEach((b) => { bin += String.fromCharCode(b); });
-  const z = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return `https://sagebrush.space/#z=${z}`;
-}
-
-/** "[0, -3/2, 12/5, 1/10]" (coordinates in 1, i, j, k) -> TeX. */
-export function quatTex(vec) {
-  const c = vec.replace(/[[\]\s]/g, "").split(",");
-  const names = ["", "i", "j", "k"];
-  const terms = [];
-  c.forEach((x, n) => {
-    if (x === "0") return;
-    const sign = x.startsWith("-") ? "-" : "+";
-    let a = x.replace(/^-/, "");
-    if (a.includes("/")) { const [p, q] = a.split("/"); a = `\\tfrac{${p}}{${q}}`; }
-    if (a === "1" && names[n]) a = "";
-    terms.push(`${sign} ${a}${names[n]}`);
-  });
-  const s = terms.join(" ").replace(/^\+ /, "");
-  return s || "0";
-}
-
 /** TeX of an exponent: "" for 1, "^{-1}", "^{2}". */
 export const expTex = (E) => (E === 1 ? "" : `^{${E}}`);
 
-export const statusBadge = (s) => {
-  const cls = { verified: "ok", vacuous: "info", fails: "bad" }[s] || "";
-  return `<span class="badge ${cls}">${esc(s)}</span>`;
-};
+export const statusBadge = badgeFor({ verified: "ok", vacuous: "info", fails: "bad" });

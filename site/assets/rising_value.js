@@ -1,7 +1,8 @@
-// Page of one constituent value: investigations/rising/value.html?label=5.6.1-Dco.disc-i.k-Jp, for disc = D (conductor 1) or D l^2.
+// Page of one constituent value: investigations/rising/value.html?label=p.D.N-Dco.disc-i.k-Jp, for disc = D (conductor 1) or D l^2.
 import { getCatalog, copyText, esc, tex, padicTex, renderFooter } from "./common.js";
 import { initKnowls, kn, ki } from "./knowl-ui.js";
-import { getPair, getMeta, parseValue, quatTex, RISING, ROOT } from "./rising.js";
+import { triplet } from "./inv_common.js";
+import { getPair, getMeta, parseValue, pointLabel, quatTex, RISING, ROOT } from "./rising.js";
 
 function sageValue(v, f) {
   const terms = v.J.u.map((c, n) => (c === "0" ? null : n === 0 ? c : n === 1 ? `${c}*g` : `${c}*g^${n}`)).filter(Boolean);
@@ -40,13 +41,13 @@ async function main() {
   // the Hecke-acted values this value enters
   const uses = pair.points.filter((pt) => pt.i === V.i && (l === 0 ? String(V.k) in pt.pred.base : pt.l === l && String(V.k) in pt.pred.rising))
     .map((pt) => {
-      const lab = `5.6.1-${pair.Dco}.${pair.D}-${pt.i}.${pt.e}-Jp-T${pt.l}${pt.side === "cocycle" ? "c" : ""}`;
+      const lab = pointLabel(pair, pt.side, pt.i, pt.e, pt.l);
       const E = l === 0 ? pt.pred.base[V.k] : pt.pred.rising[V.k];
       const member = l ? (pt.classes || []).find(([, k]) => k === V.k) : null;
       return `<tr><td><a class="mono small" href="${RISING}point.html?label=${encodeURIComponent(lab)}">${esc(lab)}</a></td><td class="num">${E}</td>
         <td>${pt.side}</td><td>${member && member[0] !== member[1] ? `conjugate of fibre member ${member[0]}` : ""}</td></tr>`;
     });
-  const inMain = l === 0 && catalog.kinds.jvalues.levels["5_6_1"].pairs.some((x) => x.Dco === pair.Dco && x.Dcy === pair.D);
+  const inMain = l === 0 && (catalog.kinds.jvalues.levels[pair.triplet]?.pairs || []).some((x) => x.Dco === pair.Dco && x.Dcy === pair.D);
   document.title = `Value ${label}`;
   mainEl.innerHTML = `
     <p class="crumbs"><a href="${ROOT}investigations.html">Investigations</a> › <a href="${RISING}">Hecke operators as discriminant rising</a> › ${esc(label)}</p>
@@ -55,7 +56,7 @@ async function main() {
       discriminant ${V.disc}${l ? ` = ${pair.D}·${l}², conductor ${l} in ℚ(√${pair.D})` : ` (conductor 1)`}.${inMain ? ` The same value in the main database:
       <a href="${ROOT}point.html?label=${encodeURIComponent(label)}">${esc(label)}</a>.` : ""}</p>
     <h2>Embedding${ki("embeddings")}</h2>
-    <p>φ(w) = <span data-tex="${esc(quatTex(emb))}"></span> in the basis 1, i, j, k of B = (6, 5 | ℚ), w = ${V.disc % 2 ? `(1 + √${V.disc})/2` : `√${V.disc}/2`}.</p>
+    <p>φ(w) = <span data-tex="${esc(quatTex(emb))}"></span> in the basis 1, i, j, k of B = ${triplet(pair.triplet).algebra}, w = ${V.disc % 2 ? `(1 + √${V.disc})/2` : `√${V.disc}/2`}.</p>
     <h2>Value${ki("padic_field")}</h2>
     <p>Stored u = J<sup>${v.factor}</sup>, v(u) = ${v.J.v}.</p>
     <div class="formula" data-tex-display="${esc(`u = ${padicTex(v.J, f.p, 6)}`)}"></div>

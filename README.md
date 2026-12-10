@@ -17,10 +17,15 @@ recognized as. It is the companion of the articles that use these computations.
   - a line of Sage code that rebuilds it exactly.
 - **Quaternion algebras and groups:** the algebras, Eichler orders, candidates and optimal embeddings, and the stored
   Fuchsian and S-arithmetic groups (exact data).
-- **Investigations:** experiments built on the data, each with its own page and dataset. The first, "Hecke
-  operators as discriminant rising", decomposes 3,694 Hecke-acted values J(T_ℓΔ) (triplet 5_6_1, ℓ < 100) into
-  values of cycles of conductor ℓ and 1, with a check that runs in the page, a SageMath script and an integer-only
-  Python version for every value.
+- **Investigations:** experiments built on the data, each with its own page and dataset.
+  - "Hecke operators as discriminant rising" decomposes 3,694 Hecke-acted values J(T_ℓΔ) (triplet 5_6_1, ℓ < 100)
+    into values of cycles of conductor ℓ and 1, with a check that runs in the page, a SageMath script and an
+    integer-only Python version for every value.
+  - "q-adic valuations and Rickards' intersection numbers" compares, prime by prime of the field H, the valuations
+    of the J values of 5_6_1 and 3_10_1 with the q-weighted intersection numbers of Rickards' conjecture
+    (Darmon–Vonk Conj. 3.27): 1,882 comparisons, in which all 30 non-zero cases under the hypotheses of the
+    conjecture match exactly. Every comparison has a check that runs in the page, a PARI/GP script for the valuations
+    and a gp + Q-Quadratic script for the intersection numbers.
 - **Help pages:** what every column, filter and term means.
 
 The recognitions are numerical evidence. The site shows, for each value, how many p-adic digits each relation
@@ -43,7 +48,8 @@ site/        the static site (HTML, JavaScript, CSS; vendored Tabulator and KaTe
 exporter/    Sage scripts that export the datasets to JSON (they need the computation environment and the datasets)
 scripts/     build_site.py (site + data -> build/site), package_release.py, make_public.py, make_pages.sh
 tests/       check_export.py (every Sage line and recognition against the stored data), check_knowls.py,
-             check_public.py, check_rising_snippets.py, site_check.sh and site_timings.py (headless browser checks)
+             check_public.py, check_rising_snippets.py, check_rickards_snippets.py, site_check.sh and
+             site_timings.py (headless browser checks)
 results/     the outputs of the checks for the published export
 ```
 
@@ -58,6 +64,9 @@ results/     the outputs of the checks for the published export
 - `tests/site_check.sh` runs a self-test of the site code on every value in a headless browser.
 - `tests/check_rising_snippets.py` generates, with the site code, the three checks of every Hecke-acted value of the
   investigation (SageMath, integer-only Python, in-page JavaScript) and runs them.
+- `tests/check_rickards_snippets.py` does the same for every comparison of the Rickards investigation: the in-page
+  check, the PARI/GP valuation script (from the in-field elements of the main database) and the gp + Q-Quadratic
+  script (every intersection matrix recomputed exactly).
 
 ## Licences
 
