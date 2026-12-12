@@ -4,6 +4,7 @@
  "n_points": 640,
  "stats": {
   "parity_checked": 640,
+  "lift_free_checked": 160,
   "snippet_checked": 640
  },
  "precision_minus_cancelled_digits": {},
@@ -12,5 +13,5 @@
  },
  "failures": {},
  "n_failures": {},
- "seconds": 1.0
+ "seconds": 1.1
 }

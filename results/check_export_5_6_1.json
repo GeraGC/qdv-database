@@ -4,6 +4,7 @@
  "n_points": 1824,
  "stats": {
   "parity_checked": 1824,
+  "lift_free_checked": 456,
   "snippet_checked": 1824,
   "lindeps_checked": 1436,
   "in_field_checked": 1416,

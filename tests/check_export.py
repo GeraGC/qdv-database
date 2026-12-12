@@ -9,7 +9,8 @@ For every point of ``build/data/jvalues/<level>``:
    or J, ``recognition.certificates.from_lindep``), against the relative precision; the records without a certified
    root must carry the certificate's error;
 3. **parities**: the exported raw values satisfy Jp = Jeven J0 / Jodd, Jm = Jeven Jodd J0, Je = Jeven J0,
-   Jo = Jodd (``dvk_wrappers.dvk_J_values_mult``) when the stored scaling is 1;
+   Jo = Jodd (``dvk_wrappers.dvk_J_values_mult``) when the stored scaling is 1, and the exported lift-free
+   Jq = Jeven Jodd^(-p) (``JValuesDB.J_lift_free``);
 4. **in-field**: x = beta / gamma in L = NumberField(H) (coordinates in the power basis of the generator);
 5. **counts**: index rows = points of the pair files, unique labels, and the certificate statuses per file equal the
    ``status_counts`` recorded in the certificate files.
@@ -23,12 +24,13 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(Path.home() / "DarmonVonk/level-computations-dev"))
+sys.path.insert(0, os.environ.get("DVK_LEVEL_COMPUTATIONS", str(Path.home() / "DarmonVonk/level-computations-dev")))
 sys.path.insert(0, str(REPO))
 
 from sage.all import QQ, NumberField, PolynomialRing, load, preparse  # noqa: E402
@@ -80,7 +82,7 @@ def check_level(args) -> dict:
             i, j = map(int, key.split("."))
             field_line = pair["points"][0]["sage"].split("; J = ")[0]
             ns = run_snippet(field_line + "; " + "; ".join(
-                f"{name} = {sage_padic_expr(ident[name], p)}" for name in ("Jeven", "Jodd", "J0")))
+                f"{name} = {sage_padic_expr(ident[name], p)}" for name in ("Jeven", "Jodd", "J0", "Jq")))
             Je, Jo, J0 = ns["Jeven"], ns["Jodd"], ns["J0"]
             stored = db.J((Dco, i, Dcy, j))
             derived = {"Jp": Je * J0 / Jo, "Jm": Je * Jo * J0, "Je": Je * J0, "Jo": Jo}
@@ -88,6 +90,11 @@ def check_level(args) -> dict:
                 if value != stored[par]:
                     failures["parity_formula"].append(f"{Dco}.{Dcy}-{i}.{j}-{par}")
                 stats["parity_checked"] += 1
+            # the exported lift-free Jq: the stored value, and the formula on the exported raw values
+            Jq_stored = db.J_lift_free((Dco, i, Dcy, j))["Jq"]
+            if ns["Jq"] != Jq_stored or Je / Jo ** p != Jq_stored:
+                failures["lift_free_Jq"].append(f"{Dco}.{Dcy}-{i}.{j}")
+            stats["lift_free_checked"] += 1
         # 1, 2, 4
         for pt in pair["points"]:
             n_points += 1

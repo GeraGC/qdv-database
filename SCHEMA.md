@@ -1,10 +1,15 @@
-# Export format of the public database (schema version 2)
+# Export format of the public database (schema version 3)
 
 This document describes the JSON files that `exporter/` writes from the datasets (`gmx-points-dataset`) and that
 the static site reads. The files depend neither on Sage nor on the library: every number is stored exactly, and the
-Sage snippets rebuild the values in a fresh Sage session. Version 2 covers the **single J values (PS = 1)** of every
+Sage snippets rebuild the values in a fresh Sage session. Versions 2 and 3 cover the **single J values (PS = 1)** of every
 triplet $p.D.N$, with their recognitions, and the precomputed data (quaternion algebras, orders, candidates, embeddings) with the
 stored arithmetic groups.
+
+**Changes from version 2** (branch `lift-free-export`, 2026-12-12; not released yet):
+- each entry of `identifiers` has `Jq` = Jeven · Jodd^(−p), the second lift-free value (see "Parities");
+- pair files carry `field_convention` (`record`: field polynomial, convention, sign of √D relative to B1 for Dco and
+  Dcy; `relation_to_B1`: `same` | `iso` | `conj`) and `lift_free_parities` (`["Jp", "Jq"]`).
 
 **Changes from version 1** (2026-11-25):
 - all triplets, each at the precision pinned in `exporter/levels.json`;
@@ -73,6 +78,16 @@ evaluation of φ0 at θ0) and the cycle factor. The four parities are (`dvk_wrap
 When the stored scaling `s` differs from 1, each value is replaced by an `s`-th root (`our_nroot`). In version 1 every
 exported value has `s = 1`, and `tests/check_export.py` checks the formulas on the exported raw values.
 
+**Lift dependence** (version 3). The cycle is a degree-zero lift, unique only up to n times the image of the
+fundamental class of the group; another lift multiplies (Jeven, Jodd, J0) by (C^(pn), C^n, C^((1−p)n)) for one
+constant C (investigations/k_j0_role/lift_ambiguity). So `Jp` and `Jq` = Jeven · Jodd^(−p) do not depend on the lift
+(`lift_free_parities`), while `Jm`, `Je`, `Jo` are defined up to a power of C. Values of a pair computed with another
+group presentation, p-adic field or backend are compared through `Jp` and `Jq` (level-computations
+`level_computations/lift_free.py`), after converting the field: `relation_to_B1` = `same` or `iso` means the numbers
+are those of the B1 field (`iso`: through the field isomorphism fixing √Dco); `conj` means the lift-free value at cycle
+embedding j is the inverse of the B1 value at the conjugate embedding (`embedding_labels` bar permutation).
+`tests/check_export.py` checks `Jq` against the stored values and the formula.
+
 ## Encodings
 
 - **p-adic numbers.** The values lie in K = Q_p(g) = `Qp(p, cap).extension(f)`, an unramified quadratic extension.
@@ -136,7 +151,7 @@ exported value has `s = 1`, and `tests/check_export.py` checks the formulas on t
 - `H` is the conjectural field recorded by the recognitions: the compositum of the narrow (ring) class fields of
   Dco and Dcy. `H_computed` is the same field recomputed by `dvk_wrappers.conjectural_field_poly` at export time.
 - `identifiers` holds the stored raw data of each pair of embeddings:
-  - `Jeven`, `Jodd`, `J0` (p-adic);
+  - `Jeven`, `Jodd`, `J0` (p-adic), and (version 3) the lift-free `Jq` (p-adic);
   - `factor` (the stored values are those of factor × the cycle) and `cycle_scaling`;
   - `stored_scaling`, `hecke_operator`;
   - the source `file`.
@@ -246,7 +261,7 @@ The manifest of each run adds the sha256 of every input file.
   adds `p`, `Gn_file`, `Gpn_file` and `wp`.
 - `labels` are the (S, c) labels of investigation (j). They exist only for the discriminants of 5.6.1 and 3.10.1.
 
-## What version 2 leaves out
+## What versions 2 and 3 leave out
 
 - products of several values (PS > 1);
 - values at other precisions;

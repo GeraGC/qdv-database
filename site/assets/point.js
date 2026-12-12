@@ -149,13 +149,19 @@ function sectionRaw(pt, pair) {
   const id = pair.identifiers[`${pt.i}.${pt.j}`];
   const p = pair.padic_field.p;
   if (!id) return "";
-  const row = (name) => `<div>${name}</div><div><span data-tex="${esc(padicTex(id[name], p, 4))}"></span></div>`;
+  const row = (name, label = name) => `<div>${label}</div><div><span data-tex="${esc(padicTex(id[name], p, 4))}"></span></div>`;
+  const liftFree = (pair.lift_free_parities || []).includes(pt.parity);
+  const fcv = pair.field_convention;
   return `
   <h2>Stored data${ki("parity")}</h2>
   <p>The datasets store the multiplicative evaluations for this pair of embeddings; the parity is
-    <span data-tex="${esc(PARITY_TEX[pt.parity])}"></span>.</p>
+    <span data-tex="${esc(PARITY_TEX[pt.parity])}"></span>, which ${liftFree
+      ? `does not depend on the ${kn("lift_free", "degree-zero lift")} of the cycle`
+      : `depends on the ${kn("lift_free", "degree-zero lift")} of the cycle (it is defined only up to a power of a constant)`}.</p>
   <div class="kv">
     ${row("Jeven")}${row("Jodd")}${row("J0")}
+    ${id.Jq ? row("Jq", `${kn("lift_free", "Jq")} = Jeven·Jodd<sup>−p</sup>`) : ""}
+    ${fcv ? `<div>${kn("padic_field", "field convention")}</div><div>${esc(fcv.relation_to_B1)} <span class="muted small">(relative to B1)</span></div>` : ""}
     <div>${kn("cycle_factor", "cycle factor")}</div><div>${id.factor} <span class="muted small">(the values are those of ${id.factor}× the cycle)</span></div>
     <div>scaling</div><div>${id.stored_scaling}</div>
     <div>file</div><div class="mono small">${esc(id.file)}</div>

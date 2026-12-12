@@ -105,6 +105,13 @@ export const KNOWLS = {
     see: ["jvalue", "cocycle", "cycle_factor"], source: "[Gon26, Def. 3.27]; level-computations-dev/dvk_wrappers.py (dvk_J_values_mult); darmonpoints/darmonvonk.py (OverconvergentDVCocycle.improve)",
     reviewed: false,
   },
+  lift_free: {
+    cat: "values", title: "Degree-zero lift and lift-free values",
+    short: String.raw`The ${kl("cycle", "cycle")} $c^0_{\psi'}$ is a lift to $\mathrm{Div}^0 A_0$ of $m\, T c_{\psi'}$, and such a lift is determined only up to the image of $H_2(\Gamma_0(N), \mathbb{Z})$ ${cite("gon26", "Rem. 3.10")}. Changing the lift by $n$ times the image of the fundamental class multiplies the stored evaluations $(J_{\mathrm{even}}, J_{\mathrm{odd}}, J_0)$ by $(C^{pn}, C^{n}, C^{(1-p)n})$ for one constant $C$. So $J^+ = J_{\mathrm{even}} J_0 / J_{\mathrm{odd}}$ and $J_q = J_{\mathrm{even}} J_{\mathrm{odd}}^{-p}$ do not depend on the lift, while $J^-$, $J^e$ and $J^o$ are defined up to a power of $C$.`,
+    body: String.raw`<p>The exponents come from $U_p$ acting on the period of the fundamental class by its degree $p$ and from corestriction after transfer being multiplication by the index $p + 1$. In every case computed so far $C$ is an algebraic unit (most often a unit of $K_{co}$). Every product $J_{\mathrm{even}}^a J_{\mathrm{odd}}^b J_0^c$ with $pa + b + (1-p)c = 0$ is lift-free, and these are the products of powers of $J^+$ and $J_q$. Values of the same pair computed with another presentation of the group, another $p$-adic field or another backend agree on $J^+$ and $J_q$ (after the conversion described under ${kl("padic_field", "p-adic field")}), not necessarily on the other parities.</p>`,
+    see: ["cycle", "parity", "padic_field"], source: "investigations/k_j0_role/lift_ambiguity/REPORT.md; level-computations-dev/level_computations/lift_free.py",
+    reviewed: false,
+  },
   cycle_factor: {
     cat: "values", title: "Cycle factor and scaling",
     short: String.raw`The cycle factor is the positive integer $m$ such that $m\, T c_{\psi'}$ lifts to the degree-zero ${kl("cycle", "cycle")} $c^0_{\psi'}$ ($T$ the ${kl("killer", "Hecke killer")}, or $T = 1$); in genus 0 an integer always suffices ${cite("gon26", "Rem. 3.11")}. The stored values are those of the lift of $m\, T c_{\psi'}$: the value at the lift of $T c_{\psi'}$ would be an $m$-th root, determined only up to roots of unity, and is not taken. The scaling $s$ is an extra integer multiple of the cycle and the cocycle allowed by the code; it is 1 for every exported value.`,
@@ -114,8 +121,9 @@ export const KNOWLS = {
   padic_field: {
     cat: "values", title: "p-adic field, precision and valuation",
     short: String.raw`The ${kl("jvalue", "J values")} lie in $K_p$, the completion at $p$ of $K_{co}$ and $K_{cy}$ (both have $p$ inert, so $K_p$ is the unramified quadratic extension of $\mathbb{Q}_p$). It is given as $K_p = \mathbb{Q}_p(g)$, $g$ a root of the stated quadratic polynomial (in ${cite("sage")}: <code>Qp(p, cap).extension(f)</code>, not the default modulus of <code>Qq</code>). A value is $J = p^{v}(u_0 + u_1 g) + O(p^{P})$ with $u_0 + u_1 g$ a unit: $v = v(J)$ is the valuation, $P$ the absolute precision and $P - v$ the relative precision.`,
-    body: String.raw`<p>The polynomial is the minimal polynomial of a generator of $\mathcal{O}_K$, $K = \mathbb{Q}(\sqrt{D_{co}})$, for the first cocycle discriminant of the computation (e.g. $x^2 - 2$ for 5.6.1, from $D_{co} = 8$). The precision of the triplet (P700, P500, …) is the working precision; individual values carry slightly fewer digits.</p>`,
-    see: ["jvalue", "sage"], source: "level-computations-dev/dvk_computation.py (_init_padic_field); SCHEMA.md",
+    body: String.raw`<p>The polynomial is the minimal polynomial of a generator of $\mathcal{O}_K$, $K = \mathbb{Q}(\sqrt{D_{co}})$, for the first cocycle discriminant of the computation (e.g. $x^2 - 2$ for 5.6.1, from $D_{co} = 8$). The precision of the triplet (P700, P500, …) is the working precision; individual values carry slightly fewer digits.</p>
+      <p><b>Field convention.</b> Given $K_p$, the code embeds $\sqrt{\Delta}$ as the first square root of $4\Delta$ found by enumerating residues in the basis $(1, g)$, halved. So the presentation of $K_p$ decides the sign of $\sqrt{\Delta}$, hence which of the two fixed points is used. Computations from December 2026 on use the field B1, $K_p = \mathbb{Q}_p(\sqrt{\delta})$ with $\delta$ the least quadratic non-residue mod $p$, where the sign is fixed by residues for every $\Delta$. Each pair states its relation to B1: <i>same</i> (computed in B1), <i>iso</i> (another field, the same numbers through a field isomorphism) or <i>conj</i> (the sign of $\sqrt{D_{cy}}$ differs: the ${kl("lift_free", "lift-free")}  value at cycle embedding $j$ is the inverse of the B1 value at the conjugate embedding $\psi'_j \circ \sigma$).</p>`,
+    see: ["jvalue", "sage", "lift_free"], source: "level-computations-dev/dvk_computation.py (_init_padic_field); level_computations/field_convention.py; SCHEMA.md",
     reviewed: false,
   },
 

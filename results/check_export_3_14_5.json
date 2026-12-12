@@ -4,6 +4,7 @@
  "n_points": 2432,
  "stats": {
   "parity_checked": 2432,
+  "lift_free_checked": 608,
   "snippet_checked": 2432,
   "lindeps_checked": 1024,
   "in_field_checked": 460
@@ -18,5 +19,5 @@
  },
  "failures": {},
  "n_failures": {},
- "seconds": 7.8
+ "seconds": 8.2
 }

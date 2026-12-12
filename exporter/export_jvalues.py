@@ -23,6 +23,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import platform
 import re
 import subprocess
@@ -32,7 +33,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DARMONVONK = Path.home() / "DarmonVonk"
-sys.path.insert(0, str(DARMONVONK / "level-computations-dev"))
+# The level-computations tree imported (DVK_LEVEL_COMPUTATIONS overrides it, e.g. a branch worktree before a merge)
+LEVEL_COMPUTATIONS = Path(os.environ.get("DVK_LEVEL_COMPUTATIONS", str(DARMONVONK / "level-computations-dev")))
+sys.path.insert(0, str(LEVEL_COMPUTATIONS))
 sys.path.insert(0, str(REPO))
 
 from sage.all import load  # noqa: E402
@@ -43,10 +46,11 @@ from db_handlers.jvalues_db import JValuesDB  # noqa: E402
 from db_handlers.lindep_db import lindepDB  # noqa: E402
 from db_handlers.algdep_db import algdepDB  # noqa: E402
 from db_handlers.report_utils import compute_field_checks  # noqa: E402
+from level_computations import lift_free as lf  # noqa: E402
 
 from exporter import encode  # noqa: E402
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3  # 3: identifiers carry the lift-free Jq; pairs carry field_convention and lift_free_parities
 DATASETS = Path(dm.READ_PATH)
 PARITIES = ["Jp", "Jm", "Je", "Jo"]
 LABELS_JSON = DARMONVONK / "investigations/j_shimura_reciprocity/results/labels.json"
@@ -360,6 +364,7 @@ def export_level(args) -> dict:
                         ev = db.get_evaluation_data(ident)
                         identifiers[f"{i}.{j}"] = {
                             "Jeven": encode.padic(ev["Jeven"]), "Jodd": encode.padic(ev["Jodd"]), "J0": encode.padic(ev["J0"]),
+                            "Jq": encode.padic(db.J_lift_free(ident)["Jq"]),
                             "factor": int(ev["factor"]), "cycle_scaling": int(ev.get("cycle_scaling", 1)),
                             "stored_scaling": int(db._stored_scaling(ident)),
                             "hecke_operator": encode.jsonable(ev.get("hecke_operator")),
@@ -402,9 +407,13 @@ def export_level(args) -> dict:
         if len(H_stored) > 1:
             raise RuntimeError(f"several conjectural fields stored for {Dco}_{Dcy}: {H_stored}")
         H = next(iter(H_stored)) if H_stored else H_computed
+        file0 = db.file_data(Dcy, cocycle_embs[0])
+        field_convention = {"record": encode.jsonable(lf.file_field_record(file0, [Dco, Dcy])),
+                            "relation_to_B1": lf.classify_file(file0, Dcy)}
         pair = {"schema_version": SCHEMA_VERSION, "level": args.level, "p": p, "D": D, "N": N, "Dco": Dco, "Dcy": Dcy,
                 "precision": args.precision, "session": db.session_id, "run": runs[Dco], "padic_field": field,
                 "H": H, "H_computed": H_computed, "H_agrees": H == H_computed,
+                "field_convention": field_convention, "lift_free_parities": list(JValuesDB.LIFT_FREE_PARITIES),
                 "labels": {"cocycle": {e: label_of(Dco, e) for e in cocycle_embs},
                            "cycle": {j: label_of(Dcy, j) for j in sorted({k[3] for k in idents})}},
                 "identifiers": identifiers, "recognition_files": files, "points": points}
