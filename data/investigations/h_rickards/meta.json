@@ -1,0 +1,1142 @@
+{
+ "schema_version": 1,
+ "id": "h_rickards",
+ "title": "q-adic valuations and Rickards' intersection numbers",
+ "precision": 700,
+ "triplets": [
+  "3_10_1",
+  "5_6_1"
+ ],
+ "stats": {
+  "records": 3008,
+  "doubly_certified": 2376,
+  "both_sources": 2376,
+  "comparisons": 1882,
+  "no_embeddings_labels": 90,
+  "core_hyp_nonzero_rows": 96,
+  "core_hyp_nonzero_exact": 96,
+  "core_hyp_nonzero_null_rate_max": 0,
+  "core_hyp_nonzero_cases": 30,
+  "core_hyp_nonzero_primes": [
+   31,
+   41,
+   47,
+   59,
+   71
+  ],
+  "core_hyp_nonzero_ordered_pairs": 12,
+  "core_hyp_nonzero_unordered_pairs": 6,
+  "core_hyp_zero_cases": 226,
+  "core_hyp_zero_primes": 60,
+  "core_hyp_one_sided_cases": 0,
+  "pairs": 50,
+  "triplets": [
+   "3_10_1",
+   "5_6_1"
+  ],
+  "by_tier": {
+   "core-hyp": {
+    "zero=zero": 784,
+    "exact": 96
+   },
+   "core-outside": {
+    "zero=zero": 218,
+    "mismatch": 8,
+    "exact": 8
+   },
+   "exploratory": {
+    "zero=zero": 214,
+    "no embeddings": 90,
+    "mismatch": 188,
+    "exact": 2
+   },
+   "diagnostics": {
+    "zero=zero": 144,
+    "mismatch": 220
+   }
+  },
+  "in_field_checked": 2376
+ },
+ "examples": [
+  {
+   "title": "The smallest exact match",
+   "label": "3.10.1-53.92-q31-Jp",
+   "note": "q = 31: the valuations equal \u00b1 the intersection numbers entry by entry, under strong maps."
+  },
+  {
+   "title": "Eight primes above q",
+   "label": "5.6.1-77.92-q47-Jp",
+   "note": "q = 47 splits into 8 primes of H; the match is exact at each."
+  },
+  {
+   "title": "A second pair",
+   "label": "5.6.1-92.93-q71-Jp",
+   "note": "q = 71 for the pair (92, 93)."
+  },
+  {
+   "title": "Both sides zero",
+   "label": "5.6.1-77.92-q89-Jp",
+   "note": "A prime of the Gross\u2013Zagier list: every J value is a unit there and every intersection number is 0."
+  },
+  {
+   "title": "Outside the hypotheses (1)",
+   "label": "5.6.1-53.92-q23-Je",
+   "note": "q = 23 divides 92: still an exact match for parity e."
+  },
+  {
+   "title": "Outside the hypotheses (2)",
+   "label": "5.6.1-53.92-q23-Jp",
+   "note": "For parity p an extra \u00b11 appears."
+  },
+  {
+   "title": "q | D: the swap algebra",
+   "label": "5.6.1-8.77-q3-Jp",
+   "note": "q = 3 divides D = 6: an exploratory comparison."
+  },
+  {
+   "title": "q = p: half the intersection number",
+   "label": "5.6.1-8.93-q5-Jp",
+   "note": "Observed \u00b11 where the intersection number is \u00b12."
+  }
+ ],
+ "step0": {
+  "all_reproduced": true,
+  "conventions": {
+   "either": 13,
+   "swapped": 4
+  },
+  "newton_normalisations": {
+   "ord_q": 15,
+   "ord_P (e=2)": 2
+  },
+  "rows": {
+   "3.30 (D1=5, D2=473, p=13) q=3": {
+    "expected_Jplus": [
+     "-3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3"
+    ],
+    "expected_Jminus": [
+     "-3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3"
+    ],
+    "newton_Jplus": [
+     "-3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3"
+    ],
+    "newton_Jminus": [
+     "-3",
+     "0",
+     "0",
+     "0",
+     "0",
+     "3"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-3, 0, 0, 0, 0, 3), I-I'=(-3, 0, 0, 0, 0, 3)": 16
+    },
+    "convention": "either"
+   },
+   "3.30 (D1=5, D2=473, p=13) q=5": {
+    "expected_Jplus": [
+     "-2",
+     "0",
+     "0",
+     "0",
+     "0",
+     "2"
+    ],
+    "expected_Jminus": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "newton_normalisation": "ord_P (e=2)",
+    "found": {
+     "I+I'=(0, 0, 0, 0, 0, 0), I-I'=(-2, 0, 0, 0, 0, 2)": 8
+    },
+    "convention": "swapped"
+   },
+   "3.30 (D1=5, D2=473, p=13) q=37": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 0, 0, 1), I-I'=(-1, 0, 0, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.32 (D1=13, D2=621, p=7) q=2": {
+    "expected_Jplus": [
+     "-3",
+     "-1",
+     "-1",
+     "1",
+     "1",
+     "3"
+    ],
+    "expected_Jminus": [
+     "-7",
+     "-5",
+     "-5",
+     "5",
+     "5",
+     "7"
+    ],
+    "newton_Jplus": [
+     "-3",
+     "-1",
+     "-1",
+     "1",
+     "1",
+     "3"
+    ],
+    "newton_Jminus": [
+     "-7",
+     "-5",
+     "-5",
+     "5",
+     "5",
+     "7"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-7, -5, -5, 5, 5, 7), I-I'=(-3, -1, -1, 1, 1, 3)": 16
+    },
+    "convention": "swapped"
+   },
+   "3.32 (D1=13, D2=621, p=7) q=41": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 0, 0, 1), I-I'=(-1, 0, 0, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.32 (D1=13, D2=621, p=7) q=47": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 0, 0, 1), I-I'=(-1, 0, 0, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.32 (D1=13, D2=621, p=7) q=71": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 0, 0, 1), I-I'=(-1, 0, 0, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=7": {
+    "expected_Jplus": [
+     "-5",
+     "-2",
+     "2",
+     "5"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-5",
+     "-2",
+     "2",
+     "5"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 1), I-I'=(-5, -2, 2, 5)": 16
+    },
+    "convention": "swapped"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=19": {
+    "expected_Jplus": [
+     "-2",
+     "-2",
+     "2",
+     "2"
+    ],
+    "expected_Jminus": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_Jminus": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "newton_normalisation": "ord_P (e=2)",
+    "found": {
+     "I+I'=(0, 0, 0, 0), I-I'=(-2, -2, 2, 2)": 8
+    },
+    "convention": "swapped"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=31": {
+    "expected_Jplus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, -1, 1, 1), I-I'=(-1, -1, 1, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=109": {
+    "expected_Jplus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, -1, 1, 1), I-I'=(-1, -1, 1, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=151": {
+    "expected_Jplus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "-1",
+     "1",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, -1, 1, 1), I-I'=(-1, -1, 1, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=73": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 1), I-I'=(-1, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=163": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 1), I-I'=(-1, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=397": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 1), I-I'=(-1, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=457": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 1), I-I'=(-1, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   },
+   "3.34 (D1=13, D2=285, p=2) q=463": {
+    "expected_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "expected_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jplus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_Jminus": [
+     "-1",
+     "0",
+     "0",
+     "1"
+    ],
+    "newton_normalisation": "ord_q",
+    "found": {
+     "I+I'=(-1, 0, 0, 1), I-I'=(-1, 0, 0, 1)": 16
+    },
+    "convention": "either"
+   }
+  }
+ },
+ "pairs": [
+  {
+   "triplet": "3_10_1",
+   "Dco": 5,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/3_10_1_5_8.json",
+   "bytes": 21234,
+   "comparisons": 12
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 5,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/3_10_1_5_53.json",
+   "bytes": 34011,
+   "comparisons": 16
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 5,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/3_10_1_5_77.json",
+   "bytes": 82008,
+   "comparisons": 20
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 5,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/3_10_1_5_92.json",
+   "bytes": 80149,
+   "comparisons": 28
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 8,
+   "Dcy": 5,
+   "file": "investigations/h_rickards/pairs/3_10_1_8_5.json",
+   "bytes": 21234,
+   "comparisons": 12
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 8,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/3_10_1_8_53.json",
+   "bytes": 39154,
+   "comparisons": 20
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 8,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/3_10_1_8_77.json",
+   "bytes": 106267,
+   "comparisons": 28
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 8,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/3_10_1_8_92.json",
+   "bytes": 80650,
+   "comparisons": 28
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 53,
+   "Dcy": 5,
+   "file": "investigations/h_rickards/pairs/3_10_1_53_5.json",
+   "bytes": 34039,
+   "comparisons": 16
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 53,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/3_10_1_53_8.json",
+   "bytes": 39182,
+   "comparisons": 20
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 53,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/3_10_1_53_77.json",
+   "bytes": 91108,
+   "comparisons": 8
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 53,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/3_10_1_53_92.json",
+   "bytes": 187137,
+   "comparisons": 56
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 77,
+   "Dcy": 5,
+   "file": "investigations/h_rickards/pairs/3_10_1_77_5.json",
+   "bytes": 82128,
+   "comparisons": 20
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 77,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/3_10_1_77_8.json",
+   "bytes": 106489,
+   "comparisons": 28
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 77,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/3_10_1_77_53.json",
+   "bytes": 91306,
+   "comparisons": 8
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 77,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/3_10_1_77_92.json",
+   "bytes": 572234,
+   "comparisons": 68
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 92,
+   "Dcy": 5,
+   "file": "investigations/h_rickards/pairs/3_10_1_92_5.json",
+   "bytes": 80217,
+   "comparisons": 28
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 92,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/3_10_1_92_8.json",
+   "bytes": 80739,
+   "comparisons": 28
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 92,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/3_10_1_92_53.json",
+   "bytes": 187164,
+   "comparisons": 56
+  },
+  {
+   "triplet": "3_10_1",
+   "Dco": 92,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/3_10_1_92_77.json",
+   "bytes": 572078,
+   "comparisons": 68
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 8,
+   "Dcy": 12,
+   "file": "investigations/h_rickards/pairs/5_6_1_8_12.json",
+   "bytes": 34575,
+   "comparisons": 16
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 8,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/5_6_1_8_53.json",
+   "bytes": 39089,
+   "comparisons": 20
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 8,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/5_6_1_8_77.json",
+   "bytes": 106128,
+   "comparisons": 28
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 8,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/5_6_1_8_92.json",
+   "bytes": 79706,
+   "comparisons": 28
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 8,
+   "Dcy": 93,
+   "file": "investigations/h_rickards/pairs/5_6_1_8_93.json",
+   "bytes": 89841,
+   "comparisons": 32
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 12,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/5_6_1_12_8.json",
+   "bytes": 34595,
+   "comparisons": 16
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 12,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/5_6_1_12_53.json",
+   "bytes": 98679,
+   "comparisons": 36
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 12,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/5_6_1_12_77.json",
+   "bytes": 210995,
+   "comparisons": 32
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 12,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/5_6_1_12_92.json",
+   "bytes": 89234,
+   "comparisons": 32
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 12,
+   "Dcy": 93,
+   "file": "investigations/h_rickards/pairs/5_6_1_12_93.json",
+   "bytes": 96931,
+   "comparisons": 36
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 53,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/5_6_1_53_8.json",
+   "bytes": 39117,
+   "comparisons": 20
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 53,
+   "Dcy": 12,
+   "file": "investigations/h_rickards/pairs/5_6_1_53_12.json",
+   "bytes": 98755,
+   "comparisons": 36
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 53,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/5_6_1_53_77.json",
+   "bytes": 90887,
+   "comparisons": 8
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 53,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/5_6_1_53_92.json",
+   "bytes": 186079,
+   "comparisons": 56
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 53,
+   "Dcy": 93,
+   "file": "investigations/h_rickards/pairs/5_6_1_53_93.json",
+   "bytes": 211385,
+   "comparisons": 64
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 77,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/5_6_1_77_8.json",
+   "bytes": 106382,
+   "comparisons": 28
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 77,
+   "Dcy": 12,
+   "file": "investigations/h_rickards/pairs/5_6_1_77_12.json",
+   "bytes": 211239,
+   "comparisons": 32
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 77,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/5_6_1_77_53.json",
+   "bytes": 91063,
+   "comparisons": 8
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 77,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/5_6_1_77_92.json",
+   "bytes": 572069,
+   "comparisons": 68
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 77,
+   "Dcy": 93,
+   "file": "investigations/h_rickards/pairs/5_6_1_77_93.json",
+   "bytes": 245719,
+   "comparisons": 18
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 92,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/5_6_1_92_8.json",
+   "bytes": 79789,
+   "comparisons": 28
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 92,
+   "Dcy": 12,
+   "file": "investigations/h_rickards/pairs/5_6_1_92_12.json",
+   "bytes": 89901,
+   "comparisons": 32
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 92,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/5_6_1_92_53.json",
+   "bytes": 186097,
+   "comparisons": 56
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 92,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/5_6_1_92_77.json",
+   "bytes": 571741,
+   "comparisons": 68
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 92,
+   "Dcy": 93,
+   "file": "investigations/h_rickards/pairs/5_6_1_92_93.json",
+   "bytes": 569582,
+   "comparisons": 92
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 93,
+   "Dcy": 8,
+   "file": "investigations/h_rickards/pairs/5_6_1_93_8.json",
+   "bytes": 89957,
+   "comparisons": 32
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 93,
+   "Dcy": 12,
+   "file": "investigations/h_rickards/pairs/5_6_1_93_12.json",
+   "bytes": 97027,
+   "comparisons": 36
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 93,
+   "Dcy": 53,
+   "file": "investigations/h_rickards/pairs/5_6_1_93_53.json",
+   "bytes": 211423,
+   "comparisons": 64
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 93,
+   "Dcy": 77,
+   "file": "investigations/h_rickards/pairs/5_6_1_93_77.json",
+   "bytes": 245215,
+   "comparisons": 18
+  },
+  {
+   "triplet": "5_6_1",
+   "Dco": 93,
+   "Dcy": 92,
+   "file": "investigations/h_rickards/pairs/5_6_1_93_92.json",
+   "bytes": 569278,
+   "comparisons": 92
+  }
+ ],
+ "provenance": {
+  "exported": "2026-12-10T15:53:30",
+  "results": "investigations/h_rickards_intersections/results/rickards_intersections_P700.sobj",
+  "results_sha256": "2d471895a3f3249c064b35fd66a0213f0206c6dacbb94ae86480b62841bca607",
+  "run": {
+   "timestamp": "2026-11-18T20:39:29",
+   "level_computations_commit": "3ee61b87ae60f60de05f9ec3916f98e2d13e39d1",
+   "level_computations_dirty": false,
+   "qquadratic_commit": "9bf5b42b10515e7dddc6b1f340409c913bce4d60",
+   "qquadratic_dirty": true,
+   "qquadratic_library_sha256": {
+    "libqquadratic-2-17-2.so": "7fedb98b710e88c3b5bcd73ff39cb4496231edda62c2d783fd013811598311ca"
+   },
+   "gp_version": "2.17.2",
+   "gp_seed": 0,
+   "intersections_gp_sha256": "3b46bc272d8627b65fd0fb4064d2e05fbbf1458b3996397ff5e1c1d52c2f0e88",
+   "intersections_py_sha256": "4173a9de2ec448316de9958cba24aee25f50485f9d223ae42ece74629f0c773f",
+   "util_sha256": "8af25f36cba4c9b18bf42ce12b60512790010fb8ad85874aa906d0bb8eff95d3",
+   "datasets_versions": "Last sync: 2026-11-18T16:20:42\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: 0e2e1629fe7889f40b9c1311d866933244705a57\nlevel-computations-dev: 3ee61b87ae60f60de05f9ec3916f98e2d13e39d1\n",
+   "darmonpoints-dev": null
+  },
+  "validate_dv_sha256": "35c4b050de710680cef991b89ed32a10e8ff1f3b2394f79a30888e83a276f86c",
+  "gp_recomputed": {
+   "seed": 0,
+   "gp_version": "[2, 17, 2]"
+  },
+  "code": {
+   "dvk-database": {
+    "commit": "c3dc428a05e16214ca1adfccff3c7a0ce46e7696",
+    "dirty": false
+   },
+   "investigations": {
+    "commit": "6f07fc7224b41aade3a09967cbc858fbdf782de0",
+    "dirty": false
+   },
+   "level-computations-dev": {
+    "commit": "5a0a4e4c868ada5a08a142985965da42ba61217f",
+    "dirty": false
+   }
+  }
+ },
+ "problems": []
+}

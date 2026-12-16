@@ -1,0 +1,39 @@
+{
+ "schema_version": 1,
+ "updated": "2026-12-10T15:53:41",
+ "investigations": [
+  {
+   "id": "z_rising",
+   "title": "Hecke operators as discriminant rising",
+   "status": "available",
+   "page": "investigations/rising/",
+   "summary": "The Hecke-acted value J(T_\u2113\u0394) as a product of the values of the cycles of discriminant D\u2113\u00b2 over its fibre and of the conductor-1 neighbours [\ud835\udd29]\u03c8, checked exactly for every point.",
+   "stats": {
+    "points": 3694,
+    "pairs": 22,
+    "verified": 3614
+   },
+   "triplet": "5_6_1",
+   "stats_text": "3,694 Hecke-acted values \u00b7 22 pairs (Dco, Dcy) \u00b7 3,614 verified \u00b7 triplet 5.6.1"
+  },
+  {
+   "id": "h_rickards",
+   "title": "q-adic valuations and Rickards' intersection numbers",
+   "status": "available",
+   "page": "investigations/rickards/",
+   "summary": "The q-adic valuations of the J values against the q-weighted intersection numbers Int^q of Rickards' conjecture (Darmon\u2013Vonk Conj. 3.27), prime by prime of the field H.",
+   "stats": {
+    "comparisons": 1882,
+    "core_hyp_nonzero_rows": 96,
+    "core_hyp_nonzero_cases": 30
+   },
+   "triplet": "3_10_1,5_6_1",
+   "stats_text": "1,882 comparisons \u00b7 30 non-zero core cases, all exact \u00b7 triplets 3.10.1, 5.6.1"
+  },
+  {
+   "id": "j_shimura",
+   "title": "Shimura reciprocity",
+   "status": "in preparation"
+  }
+ ]
+}

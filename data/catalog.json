@@ -1,0 +1,2471 @@
+{
+ "schema_version": 4,
+ "kinds": {
+  "jvalues": {
+   "title": "J values",
+   "levels": {
+    "3_10_1": {
+     "p": 3,
+     "D": 10,
+     "N": 1,
+     "precision": 700,
+     "padic_field": {
+      "p": 3,
+      "cap": 700,
+      "modulus": "x^2 - x - 1",
+      "gen": "g"
+     },
+     "padic_fields": [
+      {
+       "p": 3,
+       "cap": 700,
+       "modulus": "x^2 - x - 1",
+       "gen": "g"
+      }
+     ],
+     "sessions": {
+      "5": "121126_195115",
+      "8": "121126_195133",
+      "53": "121126_195137",
+      "77": "121126_195143",
+      "92": "121126_195150"
+     },
+     "sessions_pinned": true,
+     "sessions_ignored": {},
+     "runs": {
+      "5": {
+       "manifest": "manifests/level_3_10_1_700_121126_195115.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T19:51:54",
+       "code": {
+        "level-computations-dev": {
+         "commit": "7864b2122a0e5742b1818828990a823a00198e49",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "8": {
+       "manifest": "manifests/level_3_10_1_700_121126_195133.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T19:51:54",
+       "code": {
+        "level-computations-dev": {
+         "commit": "7864b2122a0e5742b1818828990a823a00198e49",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "53": {
+       "manifest": "manifests/level_3_10_1_700_121126_195137.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T19:51:54",
+       "code": {
+        "level-computations-dev": {
+         "commit": "7864b2122a0e5742b1818828990a823a00198e49",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "77": {
+       "manifest": "manifests/level_3_10_1_700_121126_195143.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T19:51:54",
+       "code": {
+        "level-computations-dev": {
+         "commit": "7864b2122a0e5742b1818828990a823a00198e49",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "92": {
+       "manifest": "manifests/level_3_10_1_700_121126_195150.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T19:51:54",
+       "code": {
+        "level-computations-dev": {
+         "commit": "7864b2122a0e5742b1818828990a823a00198e49",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      }
+     },
+     "killers": [
+      "null"
+     ],
+     "precision_reason": "highest precision; P200/P400 superseded",
+     "discs": [
+      5,
+      8,
+      53,
+      77,
+      92
+     ],
+     "n_points": 1776,
+     "pairs": [
+      {
+       "Dco": 5,
+       "Dcy": 8,
+       "n_points": 24,
+       "H": "x^4 - 26*x^2 + 9",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/5_8.json",
+       "bytes": 115331
+      },
+      {
+       "Dco": 5,
+       "Dcy": 53,
+       "n_points": 48,
+       "H": "x^4 - 116*x^2 + 2304",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/5_53.json",
+       "bytes": 193352
+      },
+      {
+       "Dco": 5,
+       "Dcy": 77,
+       "n_points": 96,
+       "H": "x^8 - 2*x^6 + 143*x^4 - 1682*x^2 + 5041",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/5_77.json",
+       "bytes": 471114
+      },
+      {
+       "Dco": 5,
+       "Dcy": 92,
+       "n_points": 48,
+       "H": "x^8 - 384*x^6 + 52392*x^4 - 2951936*x^2 + 60279696",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/5_92.json",
+       "bytes": 245416
+      },
+      {
+       "Dco": 8,
+       "Dcy": 5,
+       "n_points": 24,
+       "H": "x^4 - 26*x^2 + 9",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/8_5.json",
+       "bytes": 115332
+      },
+      {
+       "Dco": 8,
+       "Dcy": 53,
+       "n_points": 48,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/8_53.json",
+       "bytes": 194056
+      },
+      {
+       "Dco": 8,
+       "Dcy": 77,
+       "n_points": 96,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/8_77.json",
+       "bytes": 545324
+      },
+      {
+       "Dco": 8,
+       "Dcy": 92,
+       "n_points": 48,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/8_92.json",
+       "bytes": 236122
+      },
+      {
+       "Dco": 53,
+       "Dcy": 5,
+       "n_points": 48,
+       "H": "x^4 - 116*x^2 + 2304",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/53_5.json",
+       "bytes": 229273
+      },
+      {
+       "Dco": 53,
+       "Dcy": 8,
+       "n_points": 48,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/53_8.json",
+       "bytes": 232875
+      },
+      {
+       "Dco": 53,
+       "Dcy": 77,
+       "n_points": 192,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/53_77.json",
+       "bytes": 641081
+      },
+      {
+       "Dco": 53,
+       "Dcy": 92,
+       "n_points": 96,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/53_92.json",
+       "bytes": 567170
+      },
+      {
+       "Dco": 77,
+       "Dcy": 5,
+       "n_points": 96,
+       "H": "x^8 - 2*x^6 + 143*x^4 - 1682*x^2 + 5041",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/77_5.json",
+       "bytes": 581378
+      },
+      {
+       "Dco": 77,
+       "Dcy": 8,
+       "n_points": 96,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/77_8.json",
+       "bytes": 650065
+      },
+      {
+       "Dco": 77,
+       "Dcy": 53,
+       "n_points": 192,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/77_53.json",
+       "bytes": 712691
+      },
+      {
+       "Dco": 77,
+       "Dcy": 92,
+       "n_points": 192,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/77_92.json",
+       "bytes": 2063634
+      },
+      {
+       "Dco": 92,
+       "Dcy": 5,
+       "n_points": 48,
+       "H": "x^8 - 384*x^6 + 52392*x^4 - 2951936*x^2 + 60279696",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/92_5.json",
+       "bytes": 309383
+      },
+      {
+       "Dco": 92,
+       "Dcy": 8,
+       "n_points": 48,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/92_8.json",
+       "bytes": 292539
+      },
+      {
+       "Dco": 92,
+       "Dcy": 53,
+       "n_points": 96,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/92_53.json",
+       "bytes": 708974
+      },
+      {
+       "Dco": 92,
+       "Dcy": 77,
+       "n_points": 192,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/3_10_1/pairs/92_77.json",
+       "bytes": 3078326
+      }
+     ],
+     "index": "jvalues/3_10_1/index.json",
+     "index_bytes": 249789,
+     "labels": {
+      "available": true,
+      "check": {
+       "labels_file": "investigations/j_shimura_reciprocity/results/labels.json",
+       "labels_sha256": "9026fb3e8b7f91eacdf5dc66cfbdaa89da3f81646472aa22aa3f41def404b849",
+       "embeddings_sha256_recorded": "458e53592b1d4166ab87e98dcd7d01ddee038720ef7e3a5b3e16a805da0852de",
+       "embeddings_sha256_current": "4c5d4fde96ecb3121f3df08f5562d8b2edea85635e86d442f925dd85459b8e4f",
+       "embeddings_recorded_commit": "f8bac8f0a3aca300e857d82354ae43ce54f1415f",
+       "entries_compared": [
+        "EMB_10_1_5",
+        "EMB_10_1_8",
+        "EMB_10_1_53",
+        "EMB_10_1_77",
+        "EMB_10_1_92"
+       ],
+       "entries_unchanged": true
+      },
+      "convention": "(S, c): S the primes of disc(B)N at which the orientation differs from embedding 0, c the position in bqf_ncgp_lexic(D) of the narrow class taking w_S . emb_0 to emb_i (Rickards, Thm 4.5.4; level_computations/embedding_labels.py)"
+     },
+     "provenance": {
+      "exported": "2026-12-16T11:28:44",
+      "arguments": {
+       "level": "3_10_1",
+       "precision": 700,
+       "out": "dvk-database/build/data",
+       "pairs": null,
+       "precision_reason": "highest precision; P200/P400 superseded",
+       "sessions": {
+        "5": "121126_195115",
+        "8": "121126_195133",
+        "53": "121126_195137",
+        "77": "121126_195143",
+        "92": "121126_195150"
+       }
+      },
+      "datasets": {
+       "path": "datasets",
+       "commit": "92b658e6a0b18345865f2079b4c13f8340ee0eb7",
+       "branch": "main",
+       "dirty": false
+      },
+      "datasets_versions": "Last sync: 2026-12-15T19:41:44\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: c52a5f8089148f2a2f52d82337146cc811d4d6df\nlevel-computations-dev: 8f0dd0ef785f70f4df8df91d34d166f042b55241\n",
+      "code": {
+       "level-computations-dev": {
+        "path": "level-computations-dev",
+        "commit": "81524184f8f15606a74d1c67f7b9220f2e1b9d8c",
+        "branch": "main",
+        "dirty": false
+       },
+       "darmonpoints-dev": {
+        "path": "darmonpoints-dev",
+        "commit": "c52a5f8089148f2a2f52d82337146cc811d4d6df",
+        "branch": "dvk-level-experimental",
+        "dirty": false
+       },
+       "dvk-database": {
+        "path": "dvk-database",
+        "commit": "ab4a6667aa5db005c245bc04ab452749af30b70f",
+        "branch": "master",
+        "dirty": false
+       }
+      },
+      "schema_version": 4
+     }
+    },
+    "3_10_7": {
+     "p": 3,
+     "D": 10,
+     "N": 7,
+     "precision": 500,
+     "padic_field": {
+      "p": 3,
+      "cap": 500,
+      "modulus": "x^2 - 2",
+      "gen": "g"
+     },
+     "padic_fields": [
+      {
+       "p": 3,
+       "cap": 500,
+       "modulus": "x^2 - 2",
+       "gen": "g"
+      }
+     ],
+     "sessions": {
+      "8": "121126_200026",
+      "53": "121126_200339",
+      "77": "121126_200538",
+      "92": "121126_200619"
+     },
+     "sessions_pinned": true,
+     "sessions_ignored": {},
+     "runs": {
+      "8": {
+       "manifest": "manifests/level_3_10_7_500_121126_200026.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "-4 + T11",
+        "terms": "[(-4, ()), (1, (('T', 11),))]",
+        "eisenstein": 8,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_3_10_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:07:32",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "53": {
+       "manifest": "manifests/level_3_10_7_500_121126_200339.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "-4 + T11",
+        "terms": "[(-4, ()), (1, (('T', 11),))]",
+        "eisenstein": 8,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_3_10_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:07:32",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "77": {
+       "manifest": "manifests/level_3_10_7_500_121126_200538.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "-4 + T11",
+        "terms": "[(-4, ()), (1, (('T', 11),))]",
+        "eisenstein": 8,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_3_10_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:07:32",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "92": {
+       "manifest": "manifests/level_3_10_7_500_121126_200619.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "-4 + T11",
+        "terms": "[(-4, ()), (1, (('T', 11),))]",
+        "eisenstein": 8,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_3_10_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:07:32",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      }
+     },
+     "killers": [
+      "{\"eisenstein\": 8, \"height\": 16, \"name\": \"-4 + T11\", \"source\": \"investigations/i_level_feasibility/results/probe_3_10_7.sobj\", \"terms\": \"[(-4, ()), (1, (('T', 11),))]\", \"type\": \"B\"}"
+     ],
+     "precision_reason": "highest precision; P200/P400 superseded",
+     "discs": [
+      8,
+      53,
+      77,
+      92
+     ],
+     "n_points": 3456,
+     "pairs": [
+      {
+       "Dco": 8,
+       "Dcy": 53,
+       "n_points": 192,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/8_53.json",
+       "bytes": 837542
+      },
+      {
+       "Dco": 8,
+       "Dcy": 77,
+       "n_points": 192,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/8_77.json",
+       "bytes": 532503
+      },
+      {
+       "Dco": 8,
+       "Dcy": 92,
+       "n_points": 192,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/8_92.json",
+       "bytes": 538068
+      },
+      {
+       "Dco": 53,
+       "Dcy": 8,
+       "n_points": 192,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/53_8.json",
+       "bytes": 1091764
+      },
+      {
+       "Dco": 53,
+       "Dcy": 77,
+       "n_points": 384,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/53_77.json",
+       "bytes": 1229283
+      },
+      {
+       "Dco": 53,
+       "Dcy": 92,
+       "n_points": 384,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/53_92.json",
+       "bytes": 1284649
+      },
+      {
+       "Dco": 77,
+       "Dcy": 8,
+       "n_points": 192,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/77_8.json",
+       "bytes": 661456
+      },
+      {
+       "Dco": 77,
+       "Dcy": 53,
+       "n_points": 384,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/77_53.json",
+       "bytes": 1229598
+      },
+      {
+       "Dco": 77,
+       "Dcy": 92,
+       "n_points": 384,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/77_92.json",
+       "bytes": 1410486
+      },
+      {
+       "Dco": 92,
+       "Dcy": 8,
+       "n_points": 192,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/92_8.json",
+       "bytes": 670804
+      },
+      {
+       "Dco": 92,
+       "Dcy": 53,
+       "n_points": 384,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/92_53.json",
+       "bytes": 1285598
+      },
+      {
+       "Dco": 92,
+       "Dcy": 77,
+       "n_points": 384,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/3_10_7/pairs/92_77.json",
+       "bytes": 1410720
+      }
+     ],
+     "index": "jvalues/3_10_7/index.json",
+     "index_bytes": 414441,
+     "labels": {
+      "available": false,
+      "reason": "no labels for 3_10_7 in investigations/j_shimura_reciprocity/results/labels.json"
+     },
+     "provenance": {
+      "exported": "2026-12-16T11:29:36",
+      "arguments": {
+       "level": "3_10_7",
+       "precision": 500,
+       "out": "dvk-database/build/data",
+       "pairs": null,
+       "precision_reason": "highest precision; P200/P400 superseded",
+       "sessions": {
+        "8": "121126_200026",
+        "53": "121126_200339",
+        "77": "121126_200538",
+        "92": "121126_200619"
+       }
+      },
+      "datasets": {
+       "path": "datasets",
+       "commit": "92b658e6a0b18345865f2079b4c13f8340ee0eb7",
+       "branch": "main",
+       "dirty": false
+      },
+      "datasets_versions": "Last sync: 2026-12-15T19:41:44\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: c52a5f8089148f2a2f52d82337146cc811d4d6df\nlevel-computations-dev: 8f0dd0ef785f70f4df8df91d34d166f042b55241\n",
+      "code": {
+       "level-computations-dev": {
+        "path": "level-computations-dev",
+        "commit": "81524184f8f15606a74d1c67f7b9220f2e1b9d8c",
+        "branch": "main",
+        "dirty": false
+       },
+       "darmonpoints-dev": {
+        "path": "darmonpoints-dev",
+        "commit": "c52a5f8089148f2a2f52d82337146cc811d4d6df",
+        "branch": "dvk-level-experimental",
+        "dirty": false
+       },
+       "dvk-database": {
+        "path": "dvk-database",
+        "commit": "ab4a6667aa5db005c245bc04ab452749af30b70f",
+        "branch": "master",
+        "dirty": false
+       }
+      },
+      "schema_version": 4
+     }
+    },
+    "3_14_5": {
+     "p": 3,
+     "D": 14,
+     "N": 5,
+     "precision": 500,
+     "padic_field": {
+      "p": 3,
+      "cap": 500,
+      "modulus": "x^2 - x - 1",
+      "gen": "g"
+     },
+     "padic_fields": [
+      {
+       "p": 3,
+       "cap": 500,
+       "modulus": "x^2 - x - 1",
+       "gen": "g"
+      }
+     ],
+     "sessions": {
+      "5": "121126_195442",
+      "56": "121126_200054",
+      "101": "121126_200238",
+      "104": "121126_200709",
+      "140": "121126_201022"
+     },
+     "sessions_pinned": true,
+     "sessions_ignored": {},
+     "runs": {
+      "5": {
+       "manifest": "manifests/level_3_14_5_500_121126_195442.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T23",
+        "terms": "[(1, (('T', 23),))]",
+        "eisenstein": 24,
+        "height": 24,
+        "source": "investigations/i_level_feasibility/results/probe_3_14_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:11:23",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "56": {
+       "manifest": "manifests/level_3_14_5_500_121126_200054.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T23",
+        "terms": "[(1, (('T', 23),))]",
+        "eisenstein": 24,
+        "height": 24,
+        "source": "investigations/i_level_feasibility/results/probe_3_14_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:11:23",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "101": {
+       "manifest": "manifests/level_3_14_5_500_121126_200238.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T23",
+        "terms": "[(1, (('T', 23),))]",
+        "eisenstein": 24,
+        "height": 24,
+        "source": "investigations/i_level_feasibility/results/probe_3_14_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:11:23",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "104": {
+       "manifest": "manifests/level_3_14_5_500_121126_200709.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T23",
+        "terms": "[(1, (('T', 23),))]",
+        "eisenstein": 24,
+        "height": 24,
+        "source": "investigations/i_level_feasibility/results/probe_3_14_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:11:23",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "140": {
+       "manifest": "manifests/level_3_14_5_500_121126_201022.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T23",
+        "terms": "[(1, (('T', 23),))]",
+        "eisenstein": 24,
+        "height": 24,
+        "source": "investigations/i_level_feasibility/results/probe_3_14_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:11:23",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      }
+     },
+     "killers": [
+      "{\"eisenstein\": 24, \"height\": 24, \"name\": \"T23\", \"source\": \"investigations/i_level_feasibility/results/probe_3_14_5.sobj\", \"terms\": \"[(1, (('T', 23),))]\", \"type\": \"B\"}"
+     ],
+     "precision_reason": "highest precision; P200/P400 superseded",
+     "discs": [
+      5,
+      56,
+      101,
+      104,
+      140
+     ],
+     "n_points": 3648,
+     "pairs": [
+      {
+       "Dco": 5,
+       "Dcy": 56,
+       "n_points": 96,
+       "H": "x^8 + 40*x^6 + 752*x^4 - 10880*x^2 + 30976",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/5_56.json",
+       "bytes": 439927
+      },
+      {
+       "Dco": 5,
+       "Dcy": 101,
+       "n_points": 192,
+       "H": "x^4 - 212*x^2 + 9216",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/5_101.json",
+       "bytes": 1127089
+      },
+      {
+       "Dco": 5,
+       "Dcy": 104,
+       "n_points": 192,
+       "H": "x^8 - 104*x^6 + 2384*x^4 - 16640*x^2 + 25600",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/5_104.json",
+       "bytes": 1287155
+      },
+      {
+       "Dco": 5,
+       "Dcy": 140,
+       "n_points": 96,
+       "H": "x^8 - 9*x^6 + 37*x^4 - 36*x^2 + 16",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/5_140.json",
+       "bytes": 555725
+      },
+      {
+       "Dco": 56,
+       "Dcy": 5,
+       "n_points": 96,
+       "H": "x^8 + 40*x^6 + 752*x^4 - 10880*x^2 + 30976",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/56_5.json",
+       "bytes": 439896
+      },
+      {
+       "Dco": 56,
+       "Dcy": 101,
+       "n_points": 192,
+       "H": "x^8 - 344*x^6 + 56048*x^4 - 4913792*x^2 + 175085824",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/56_101.json",
+       "bytes": 1295587
+      },
+      {
+       "Dco": 56,
+       "Dcy": 104,
+       "n_points": 192,
+       "H": "x^16 - 48*x^14 + 3488*x^12 - 52224*x^10 - 10116352*x^8 + 94519296*x^6 + 8070209536*x^4 - 9287958528*x^2 + 3317760000",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/56_104.json",
+       "bytes": 1285666
+      },
+      {
+       "Dco": 56,
+       "Dcy": 140,
+       "n_points": 96,
+       "H": "x^16 + 7*x^12 + 753*x^8 + 112*x^4 + 256",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/56_140.json",
+       "bytes": 1319387
+      },
+      {
+       "Dco": 101,
+       "Dcy": 5,
+       "n_points": 192,
+       "H": "x^4 - 212*x^2 + 9216",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/101_5.json",
+       "bytes": 1793669
+      },
+      {
+       "Dco": 101,
+       "Dcy": 56,
+       "n_points": 192,
+       "H": "x^8 - 344*x^6 + 56048*x^4 - 4913792*x^2 + 175085824",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/101_56.json",
+       "bytes": 2219189
+      },
+      {
+       "Dco": 101,
+       "Dcy": 104,
+       "n_points": 384,
+       "H": "x^8 - 488*x^6 + 71504*x^4 - 3592448*x^2 + 35808256",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/101_104.json",
+       "bytes": 4924081
+      },
+      {
+       "Dco": 101,
+       "Dcy": 140,
+       "n_points": 192,
+       "H": "x^16 + 184*x^14 + 15708*x^12 + 807626*x^10 + 27241348*x^8 + 615626252*x^6 + 9093584457*x^4 + 80011364332*x^2 + 321538897936",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/101_140.json",
+       "bytes": 3408312
+      },
+      {
+       "Dco": 104,
+       "Dcy": 5,
+       "n_points": 192,
+       "H": "x^8 - 104*x^6 + 2384*x^4 - 16640*x^2 + 25600",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/104_5.json",
+       "bytes": 1792860
+      },
+      {
+       "Dco": 104,
+       "Dcy": 56,
+       "n_points": 192,
+       "H": "x^16 - 48*x^14 + 3488*x^12 - 52224*x^10 - 10116352*x^8 + 94519296*x^6 + 8070209536*x^4 - 9287958528*x^2 + 3317760000",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/104_56.json",
+       "bytes": 2185726
+      },
+      {
+       "Dco": 104,
+       "Dcy": 101,
+       "n_points": 384,
+       "H": "x^8 - 488*x^6 + 71504*x^4 - 3592448*x^2 + 35808256",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/104_101.json",
+       "bytes": 5325911
+      },
+      {
+       "Dco": 104,
+       "Dcy": 140,
+       "n_points": 192,
+       "H": "x^32 - 200*x^28 + 15352*x^24 - 835630*x^20 + 50194088*x^16 - 2271020680*x^12 + 55961566417*x^8 - 245292903440*x^4 + 340701020416",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/104_140.json",
+       "bytes": 563209
+      },
+      {
+       "Dco": 140,
+       "Dcy": 5,
+       "n_points": 96,
+       "H": "x^8 - 9*x^6 + 37*x^4 - 36*x^2 + 16",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/140_5.json",
+       "bytes": 238412
+      },
+      {
+       "Dco": 140,
+       "Dcy": 56,
+       "n_points": 96,
+       "H": "x^16 + 7*x^12 + 753*x^8 + 112*x^4 + 256",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/140_56.json",
+       "bytes": 270751
+      },
+      {
+       "Dco": 140,
+       "Dcy": 101,
+       "n_points": 192,
+       "H": "x^16 + 184*x^14 + 15708*x^12 + 807626*x^10 + 27241348*x^8 + 615626252*x^6 + 9093584457*x^4 + 80011364332*x^2 + 321538897936",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/140_101.json",
+       "bytes": 501944
+      },
+      {
+       "Dco": 140,
+       "Dcy": 104,
+       "n_points": 192,
+       "H": "x^32 - 200*x^28 + 15352*x^24 - 835630*x^20 + 50194088*x^16 - 2271020680*x^12 + 55961566417*x^8 - 245292903440*x^4 + 340701020416",
+       "H_agrees": true,
+       "file": "jvalues/3_14_5/pairs/140_104.json",
+       "bytes": 503626
+      }
+     ],
+     "index": "jvalues/3_14_5/index.json",
+     "index_bytes": 451637,
+     "labels": {
+      "available": false,
+      "reason": "no labels for 3_14_5 in investigations/j_shimura_reciprocity/results/labels.json"
+     },
+     "provenance": {
+      "exported": "2026-12-16T11:30:02",
+      "arguments": {
+       "level": "3_14_5",
+       "precision": 500,
+       "out": "dvk-database/build/data",
+       "pairs": null,
+       "precision_reason": "highest precision; P200/P400 superseded",
+       "sessions": {
+        "5": "121126_195442",
+        "56": "121126_200054",
+        "101": "121126_200238",
+        "104": "121126_200709",
+        "140": "121126_201022"
+       }
+      },
+      "datasets": {
+       "path": "datasets",
+       "commit": "92b658e6a0b18345865f2079b4c13f8340ee0eb7",
+       "branch": "main",
+       "dirty": false
+      },
+      "datasets_versions": "Last sync: 2026-12-15T19:41:44\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: c52a5f8089148f2a2f52d82337146cc811d4d6df\nlevel-computations-dev: 8f0dd0ef785f70f4df8df91d34d166f042b55241\n",
+      "code": {
+       "level-computations-dev": {
+        "path": "level-computations-dev",
+        "commit": "81524184f8f15606a74d1c67f7b9220f2e1b9d8c",
+        "branch": "main",
+        "dirty": false
+       },
+       "darmonpoints-dev": {
+        "path": "darmonpoints-dev",
+        "commit": "c52a5f8089148f2a2f52d82337146cc811d4d6df",
+        "branch": "dvk-level-experimental",
+        "dirty": false
+       },
+       "dvk-database": {
+        "path": "dvk-database",
+        "commit": "ab4a6667aa5db005c245bc04ab452749af30b70f",
+        "branch": "master",
+        "dirty": false
+       }
+      },
+      "schema_version": 4
+     }
+    },
+    "5_6_1": {
+     "p": 5,
+     "D": 6,
+     "N": 1,
+     "precision": 700,
+     "padic_field": {
+      "p": 5,
+      "cap": 700,
+      "modulus": "x^2 - 2",
+      "gen": "g"
+     },
+     "padic_fields": [
+      {
+       "p": 5,
+       "cap": 700,
+       "modulus": "x^2 - 2",
+       "gen": "g"
+      }
+     ],
+     "sessions": {
+      "8": "121126_205448",
+      "12": "121126_205541",
+      "53": "121126_205550",
+      "77": "121126_205600",
+      "92": "121126_205617",
+      "93": "121126_205627"
+     },
+     "sessions_pinned": true,
+     "sessions_ignored": {
+      "8": [
+       "091226_180428",
+       "251126_214236",
+       "251126_222014"
+      ],
+      "12": [
+       "091226_180123",
+       "091226_180144",
+       "091226_180204",
+       "091226_180225",
+       "091226_180246",
+       "091226_180407"
+      ],
+      "53": [
+       "091226_180306",
+       "091226_180347",
+       "091226_180449",
+       "251126_174638",
+       "251126_175242",
+       "251126_191307",
+       "251126_193428"
+      ],
+      "77": [
+       "251126_141415",
+       "251126_141502",
+       "251126_153122",
+       "251126_153525",
+       "251126_154838",
+       "251126_163627",
+       "251126_171608",
+       "251126_172921"
+      ],
+      "92": [
+       "091226_175737",
+       "091226_180022",
+       "091226_180326"
+      ],
+      "93": [
+       "091226_180509",
+       "251126_195044",
+       "251126_201407",
+       "251126_211612",
+       "251126_213529"
+      ]
+     },
+     "runs": {
+      "8": {
+       "manifest": "manifests/level_5_6_1_700_121126_205448.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:56:36",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "12": {
+       "manifest": "manifests/level_5_6_1_700_121126_205541.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:56:36",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "53": {
+       "manifest": "manifests/level_5_6_1_700_121126_205550.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:56:36",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "77": {
+       "manifest": "manifests/level_5_6_1_700_121126_205600.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:56:36",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "92": {
+       "manifest": "manifests/level_5_6_1_700_121126_205617.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:56:36",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "93": {
+       "manifest": "manifests/level_5_6_1_700_121126_205627.manifest.json",
+       "killer": null,
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:56:36",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      }
+     },
+     "killers": [
+      "null"
+     ],
+     "precision_reason": "highest precision; P100 (rising discriminants, investigation (z)), P200, P400 not exported",
+     "discs": [
+      8,
+      12,
+      53,
+      77,
+      92,
+      93
+     ],
+     "n_points": 2736,
+     "pairs": [
+      {
+       "Dco": 8,
+       "Dcy": 12,
+       "n_points": 24,
+       "H": "x^8 - 76*x^6 + 1558*x^4 + 1812*x^2 + 3249",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/8_12.json",
+       "bytes": 141139
+      },
+      {
+       "Dco": 8,
+       "Dcy": 53,
+       "n_points": 48,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/8_53.json",
+       "bytes": 234279
+      },
+      {
+       "Dco": 8,
+       "Dcy": 77,
+       "n_points": 96,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/8_77.json",
+       "bytes": 629952
+      },
+      {
+       "Dco": 8,
+       "Dcy": 92,
+       "n_points": 48,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/8_92.json",
+       "bytes": 330667
+      },
+      {
+       "Dco": 8,
+       "Dcy": 93,
+       "n_points": 48,
+       "H": "x^8 + 26*x^6 + 763*x^4 - 19062*x^2 + 88209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/8_93.json",
+       "bytes": 292650
+      },
+      {
+       "Dco": 12,
+       "Dcy": 8,
+       "n_points": 24,
+       "H": "x^8 - 76*x^6 + 1558*x^4 + 1812*x^2 + 3249",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/12_8.json",
+       "bytes": 143241
+      },
+      {
+       "Dco": 12,
+       "Dcy": 53,
+       "n_points": 48,
+       "H": "x^8 - 256*x^6 + 20008*x^4 - 423168*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/12_53.json",
+       "bytes": 372578
+      },
+      {
+       "Dco": 12,
+       "Dcy": 77,
+       "n_points": 96,
+       "H": "x^16 - 52*x^14 + 2090*x^12 - 64440*x^10 + 1489811*x^8 - 24290664*x^6 + 267219674*x^4 - 1796973244*x^2 + 5784667249",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/12_77.json",
+       "bytes": 887363
+      },
+      {
+       "Dco": 12,
+       "Dcy": 92,
+       "n_points": 48,
+       "H": "x^8 - 556*x^6 + 81718*x^4 - 950028*x^2 + 4915089",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/12_92.json",
+       "bytes": 375447
+      },
+      {
+       "Dco": 12,
+       "Dcy": 93,
+       "n_points": 48,
+       "H": "x^8 + 14*x^6 - 144*x^5 + 1027*x^4 + 3456*x^3 - 30750*x^2 - 16848*x + 279297",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/12_93.json",
+       "bytes": 263167
+      },
+      {
+       "Dco": 53,
+       "Dcy": 8,
+       "n_points": 48,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/53_8.json",
+       "bytes": 272800
+      },
+      {
+       "Dco": 53,
+       "Dcy": 12,
+       "n_points": 48,
+       "H": "x^8 - 256*x^6 + 20008*x^4 - 423168*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/53_12.json",
+       "bytes": 341220
+      },
+      {
+       "Dco": 53,
+       "Dcy": 77,
+       "n_points": 192,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/53_77.json",
+       "bytes": 972450
+      },
+      {
+       "Dco": 53,
+       "Dcy": 92,
+       "n_points": 96,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/53_92.json",
+       "bytes": 711085
+      },
+      {
+       "Dco": 53,
+       "Dcy": 93,
+       "n_points": 96,
+       "H": "x^8 - 154*x^6 + 14623*x^4 - 846882*x^2 + 18896409",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/53_93.json",
+       "bytes": 836113
+      },
+      {
+       "Dco": 77,
+       "Dcy": 8,
+       "n_points": 96,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/77_8.json",
+       "bytes": 780543
+      },
+      {
+       "Dco": 77,
+       "Dcy": 12,
+       "n_points": 96,
+       "H": "x^16 - 52*x^14 + 2090*x^12 - 64440*x^10 + 1489811*x^8 - 24290664*x^6 + 267219674*x^4 - 1796973244*x^2 + 5784667249",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/77_12.json",
+       "bytes": 913182
+      },
+      {
+       "Dco": 77,
+       "Dcy": 53,
+       "n_points": 192,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/77_53.json",
+       "bytes": 1047776
+      },
+      {
+       "Dco": 77,
+       "Dcy": 92,
+       "n_points": 192,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/77_92.json",
+       "bytes": 2350667
+      },
+      {
+       "Dco": 77,
+       "Dcy": 93,
+       "n_points": 192,
+       "H": "x^16 + 152*x^14 + 8150*x^12 + 199956*x^10 + 2378609*x^8 + 13449036*x^6 + 30070784*x^4 + 7812800*x^2 + 160000",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/77_93.json",
+       "bytes": 1438420
+      },
+      {
+       "Dco": 92,
+       "Dcy": 8,
+       "n_points": 48,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/92_8.json",
+       "bytes": 424730
+      },
+      {
+       "Dco": 92,
+       "Dcy": 12,
+       "n_points": 48,
+       "H": "x^8 - 1516*x^6 + 829558*x^4 - 193002828*x^2 + 16255485009",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/92_12.json",
+       "bytes": 387431
+      },
+      {
+       "Dco": 92,
+       "Dcy": 53,
+       "n_points": 96,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/92_53.json",
+       "bytes": 912422
+      },
+      {
+       "Dco": 92,
+       "Dcy": 77,
+       "n_points": 192,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/92_77.json",
+       "bytes": 3578751
+      },
+      {
+       "Dco": 92,
+       "Dcy": 93,
+       "n_points": 96,
+       "H": "x^16 - 612*x^14 + 185610*x^12 - 35833000*x^10 + 4732980291*x^8 - 432528759384*x^6 + 26418376844554*x^4 - 973267842299004*x^2 + 16319944203714369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/92_93.json",
+       "bytes": 1548657
+      },
+      {
+       "Dco": 93,
+       "Dcy": 8,
+       "n_points": 48,
+       "H": "x^8 + 26*x^6 + 763*x^4 - 19062*x^2 + 88209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/93_8.json",
+       "bytes": 332553
+      },
+      {
+       "Dco": 93,
+       "Dcy": 12,
+       "n_points": 48,
+       "H": "x^8 + 14*x^6 - 144*x^5 + 1027*x^4 + 3456*x^3 - 30750*x^2 - 16848*x + 279297",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/93_12.json",
+       "bytes": 340253
+      },
+      {
+       "Dco": 93,
+       "Dcy": 53,
+       "n_points": 96,
+       "H": "x^8 - 154*x^6 + 14623*x^4 - 846882*x^2 + 18896409",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/93_53.json",
+       "bytes": 1444522
+      },
+      {
+       "Dco": 93,
+       "Dcy": 77,
+       "n_points": 192,
+       "H": "x^16 + 152*x^14 + 8150*x^12 + 199956*x^10 + 2378609*x^8 + 13449036*x^6 + 30070784*x^4 + 7812800*x^2 + 160000",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/93_77.json",
+       "bytes": 1362625
+      },
+      {
+       "Dco": 93,
+       "Dcy": 92,
+       "n_points": 96,
+       "H": "x^16 - 612*x^14 + 185610*x^12 - 35833000*x^10 + 4732980291*x^8 - 432528759384*x^6 + 26418376844554*x^4 - 973267842299004*x^2 + 16319944203714369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_1/pairs/93_92.json",
+       "bytes": 1152458
+      }
+     ],
+     "index": "jvalues/5_6_1/index.json",
+     "index_bytes": 387326,
+     "labels": {
+      "available": true,
+      "check": {
+       "labels_file": "investigations/j_shimura_reciprocity/results/labels.json",
+       "labels_sha256": "9026fb3e8b7f91eacdf5dc66cfbdaa89da3f81646472aa22aa3f41def404b849",
+       "embeddings_sha256_recorded": "458e53592b1d4166ab87e98dcd7d01ddee038720ef7e3a5b3e16a805da0852de",
+       "embeddings_sha256_current": "4c5d4fde96ecb3121f3df08f5562d8b2edea85635e86d442f925dd85459b8e4f",
+       "embeddings_recorded_commit": "f8bac8f0a3aca300e857d82354ae43ce54f1415f",
+       "entries_compared": [
+        "EMB_6_1_8",
+        "EMB_6_1_12",
+        "EMB_6_1_53",
+        "EMB_6_1_77",
+        "EMB_6_1_92",
+        "EMB_6_1_93"
+       ],
+       "entries_unchanged": true
+      },
+      "convention": "(S, c): S the primes of disc(B)N at which the orientation differs from embedding 0, c the position in bqf_ncgp_lexic(D) of the narrow class taking w_S . emb_0 to emb_i (Rickards, Thm 4.5.4; level_computations/embedding_labels.py)"
+     },
+     "provenance": {
+      "exported": "2026-12-16T11:31:05",
+      "arguments": {
+       "level": "5_6_1",
+       "precision": 700,
+       "out": "dvk-database/build/data",
+       "pairs": null,
+       "precision_reason": "highest precision; P100 (rising discriminants, investigation (z)), P200, P400 not exported",
+       "sessions": {
+        "8": "121126_205448",
+        "12": "121126_205541",
+        "53": "121126_205550",
+        "77": "121126_205600",
+        "92": "121126_205617",
+        "93": "121126_205627"
+       }
+      },
+      "datasets": {
+       "path": "datasets",
+       "commit": "92b658e6a0b18345865f2079b4c13f8340ee0eb7",
+       "branch": "main",
+       "dirty": false
+      },
+      "datasets_versions": "Last sync: 2026-12-15T19:41:44\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: c52a5f8089148f2a2f52d82337146cc811d4d6df\nlevel-computations-dev: 8f0dd0ef785f70f4df8df91d34d166f042b55241\n",
+      "code": {
+       "level-computations-dev": {
+        "path": "level-computations-dev",
+        "commit": "81524184f8f15606a74d1c67f7b9220f2e1b9d8c",
+        "branch": "main",
+        "dirty": false
+       },
+       "darmonpoints-dev": {
+        "path": "darmonpoints-dev",
+        "commit": "c52a5f8089148f2a2f52d82337146cc811d4d6df",
+        "branch": "dvk-level-experimental",
+        "dirty": false
+       },
+       "dvk-database": {
+        "path": "dvk-database",
+        "commit": "ab4a6667aa5db005c245bc04ab452749af30b70f",
+        "branch": "master",
+        "dirty": false
+       }
+      },
+      "schema_version": 4
+     }
+    },
+    "5_6_7": {
+     "p": 5,
+     "D": 6,
+     "N": 7,
+     "precision": 500,
+     "padic_field": {
+      "p": 5,
+      "cap": 500,
+      "modulus": "x^2 - 2",
+      "gen": "g"
+     },
+     "padic_fields": [
+      {
+       "p": 5,
+       "cap": 500,
+       "modulus": "x^2 - 2",
+       "gen": "g"
+      }
+     ],
+     "sessions": {
+      "8": "121126_195633",
+      "53": "121126_195851",
+      "77": "121126_195922",
+      "92": "121126_195939",
+      "93": "121126_200002"
+     },
+     "sessions_pinned": true,
+     "sessions_ignored": {},
+     "runs": {
+      "8": {
+       "manifest": "manifests/level_5_6_7_500_121126_195633.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "4 + T11",
+        "terms": "[(4, ()), (1, (('T', 11),))]",
+        "eisenstein": 16,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_5_6_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:00:21",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "53": {
+       "manifest": "manifests/level_5_6_7_500_121126_195851.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "4 + T11",
+        "terms": "[(4, ()), (1, (('T', 11),))]",
+        "eisenstein": 16,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_5_6_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:00:21",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "77": {
+       "manifest": "manifests/level_5_6_7_500_121126_195922.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "4 + T11",
+        "terms": "[(4, ()), (1, (('T', 11),))]",
+        "eisenstein": 16,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_5_6_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:00:21",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "92": {
+       "manifest": "manifests/level_5_6_7_500_121126_195939.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "4 + T11",
+        "terms": "[(4, ()), (1, (('T', 11),))]",
+        "eisenstein": 16,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_5_6_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:00:21",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "93": {
+       "manifest": "manifests/level_5_6_7_500_121126_200002.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "4 + T11",
+        "terms": "[(4, ()), (1, (('T', 11),))]",
+        "eisenstein": 16,
+        "height": 16,
+        "source": "investigations/i_level_feasibility/results/probe_5_6_7.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-12T20:00:21",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      }
+     },
+     "killers": [
+      "{\"eisenstein\": 16, \"height\": 16, \"name\": \"4 + T11\", \"source\": \"investigations/i_level_feasibility/results/probe_5_6_7.sobj\", \"terms\": \"[(4, ()), (1, (('T', 11),))]\", \"type\": \"B\"}"
+     ],
+     "precision_reason": "highest precision; P200/P400 superseded",
+     "discs": [
+      8,
+      53,
+      77,
+      92,
+      93
+     ],
+     "n_points": 6144,
+     "pairs": [
+      {
+       "Dco": 8,
+       "Dcy": 53,
+       "n_points": 192,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/8_53.json",
+       "bytes": 1001485
+      },
+      {
+       "Dco": 8,
+       "Dcy": 77,
+       "n_points": 192,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/8_77.json",
+       "bytes": 645367
+      },
+      {
+       "Dco": 8,
+       "Dcy": 92,
+       "n_points": 192,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/8_92.json",
+       "bytes": 562328
+      },
+      {
+       "Dco": 8,
+       "Dcy": 93,
+       "n_points": 192,
+       "H": "x^8 + 26*x^6 + 763*x^4 - 19062*x^2 + 88209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/8_93.json",
+       "bytes": 551297
+      },
+      {
+       "Dco": 53,
+       "Dcy": 8,
+       "n_points": 192,
+       "H": "x^4 - 122*x^2 + 2025",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/53_8.json",
+       "bytes": 1039178
+      },
+      {
+       "Dco": 53,
+       "Dcy": 77,
+       "n_points": 384,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/53_77.json",
+       "bytes": 1455258
+      },
+      {
+       "Dco": 53,
+       "Dcy": 92,
+       "n_points": 384,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/53_92.json",
+       "bytes": 1337683
+      },
+      {
+       "Dco": 53,
+       "Dcy": 93,
+       "n_points": 384,
+       "H": "x^8 - 154*x^6 + 14623*x^4 - 846882*x^2 + 18896409",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/53_93.json",
+       "bytes": 1318558
+      },
+      {
+       "Dco": 77,
+       "Dcy": 8,
+       "n_points": 192,
+       "H": "x^8 - 14*x^6 + 323*x^4 - 4382*x^2 + 18769",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/77_8.json",
+       "bytes": 774089
+      },
+      {
+       "Dco": 77,
+       "Dcy": 53,
+       "n_points": 384,
+       "H": "x^8 - 194*x^6 + 15983*x^4 - 654002*x^2 + 10804369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/77_53.json",
+       "bytes": 1455251
+      },
+      {
+       "Dco": 77,
+       "Dcy": 92,
+       "n_points": 384,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/77_92.json",
+       "bytes": 1637593
+      },
+      {
+       "Dco": 77,
+       "Dcy": 93,
+       "n_points": 384,
+       "H": "x^16 + 152*x^14 + 8150*x^12 + 199956*x^10 + 2378609*x^8 + 13449036*x^6 + 30070784*x^4 + 7812800*x^2 + 160000",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/77_93.json",
+       "bytes": 1621953
+      },
+      {
+       "Dco": 92,
+       "Dcy": 8,
+       "n_points": 192,
+       "H": "x^8 - 396*x^6 + 53718*x^4 - 2826668*x^2 + 52664049",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/92_8.json",
+       "bytes": 694729
+      },
+      {
+       "Dco": 92,
+       "Dcy": 53,
+       "n_points": 384,
+       "H": "x^8 - 576*x^6 + 86568*x^4 - 731648*x^2 + 3283344",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/92_53.json",
+       "bytes": 1337632
+      },
+      {
+       "Dco": 92,
+       "Dcy": 77,
+       "n_points": 384,
+       "H": "x^16 - 692*x^14 + 217450*x^12 - 40477560*x^10 + 4873183251*x^8 - 387676331304*x^6 + 19851420769114*x^4 - 596731651765244*x^2 + 8044349375948209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/92_77.json",
+       "bytes": 1637841
+      },
+      {
+       "Dco": 92,
+       "Dcy": 93,
+       "n_points": 384,
+       "H": "x^16 - 612*x^14 + 185610*x^12 - 35833000*x^10 + 4732980291*x^8 - 432528759384*x^6 + 26418376844554*x^4 - 973267842299004*x^2 + 16319944203714369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/92_93.json",
+       "bytes": 1522737
+      },
+      {
+       "Dco": 93,
+       "Dcy": 8,
+       "n_points": 192,
+       "H": "x^8 + 26*x^6 + 763*x^4 - 19062*x^2 + 88209",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/93_8.json",
+       "bytes": 699539
+      },
+      {
+       "Dco": 93,
+       "Dcy": 53,
+       "n_points": 384,
+       "H": "x^8 - 154*x^6 + 14623*x^4 - 846882*x^2 + 18896409",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/93_53.json",
+       "bytes": 1343541
+      },
+      {
+       "Dco": 93,
+       "Dcy": 77,
+       "n_points": 384,
+       "H": "x^16 + 152*x^14 + 8150*x^12 + 199956*x^10 + 2378609*x^8 + 13449036*x^6 + 30070784*x^4 + 7812800*x^2 + 160000",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/93_77.json",
+       "bytes": 1621956
+      },
+      {
+       "Dco": 93,
+       "Dcy": 92,
+       "n_points": 384,
+       "H": "x^16 - 612*x^14 + 185610*x^12 - 35833000*x^10 + 4732980291*x^8 - 432528759384*x^6 + 26418376844554*x^4 - 973267842299004*x^2 + 16319944203714369",
+       "H_agrees": true,
+       "file": "jvalues/5_6_7/pairs/93_92.json",
+       "bytes": 1522754
+      }
+     ],
+     "index": "jvalues/5_6_7/index.json",
+     "index_bytes": 735328,
+     "labels": {
+      "available": false,
+      "reason": "no labels for 5_6_7 in investigations/j_shimura_reciprocity/results/labels.json"
+     },
+     "provenance": {
+      "exported": "2026-12-16T11:32:34",
+      "arguments": {
+       "level": "5_6_7",
+       "precision": 500,
+       "out": "dvk-database/build/data",
+       "pairs": null,
+       "precision_reason": "highest precision; P200/P400 superseded",
+       "sessions": {
+        "8": "121126_195633",
+        "53": "121126_195851",
+        "77": "121126_195922",
+        "92": "121126_195939",
+        "93": "121126_200002"
+       }
+      },
+      "datasets": {
+       "path": "datasets",
+       "commit": "92b658e6a0b18345865f2079b4c13f8340ee0eb7",
+       "branch": "main",
+       "dirty": false
+      },
+      "datasets_versions": "Last sync: 2026-12-15T19:41:44\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: c52a5f8089148f2a2f52d82337146cc811d4d6df\nlevel-computations-dev: 8f0dd0ef785f70f4df8df91d34d166f042b55241\n",
+      "code": {
+       "level-computations-dev": {
+        "path": "level-computations-dev",
+        "commit": "81524184f8f15606a74d1c67f7b9220f2e1b9d8c",
+        "branch": "main",
+        "dirty": false
+       },
+       "darmonpoints-dev": {
+        "path": "darmonpoints-dev",
+        "commit": "c52a5f8089148f2a2f52d82337146cc811d4d6df",
+        "branch": "dvk-level-experimental",
+        "dirty": false
+       },
+       "dvk-database": {
+        "path": "dvk-database",
+        "commit": "ab4a6667aa5db005c245bc04ab452749af30b70f",
+        "branch": "master",
+        "dirty": false
+       }
+      },
+      "schema_version": 4
+     }
+    },
+    "5_14_3": {
+     "p": 5,
+     "D": 14,
+     "N": 3,
+     "precision": 500,
+     "padic_field": {
+      "p": 5,
+      "cap": 500,
+      "modulus": "x^2 - 3",
+      "gen": "g"
+     },
+     "padic_fields": [
+      {
+       "p": 5,
+       "cap": 500,
+       "modulus": "x^2 - 3",
+       "gen": "g"
+      }
+     ],
+     "sessions": {
+      "12": "131126_071808",
+      "13": "131126_071932",
+      "28": "131126_072018"
+     },
+     "sessions_pinned": true,
+     "sessions_ignored": {},
+     "runs": {
+      "12": {
+       "manifest": "manifests/level_5_14_3_500_131126_071808.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "2*T11 + T23",
+        "terms": "[(2, (('T', 11),)), (1, (('T', 23),))]",
+        "eisenstein": 48,
+        "height": 48,
+        "source": "investigations/i_level_feasibility/results/probe_5_14_3.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-13T07:20:32",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "13": {
+       "manifest": "manifests/level_5_14_3_500_131126_071932.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "2*T11 + T23",
+        "terms": "[(2, (('T', 11),)), (1, (('T', 23),))]",
+        "eisenstein": 48,
+        "height": 48,
+        "source": "investigations/i_level_feasibility/results/probe_5_14_3.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-13T07:20:32",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "28": {
+       "manifest": "manifests/level_5_14_3_500_131126_072018.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "2*T11 + T23",
+        "terms": "[(2, (('T', 11),)), (1, (('T', 23),))]",
+        "eisenstein": 48,
+        "height": 48,
+        "source": "investigations/i_level_feasibility/results/probe_5_14_3.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-13T07:20:32",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      }
+     },
+     "killers": [
+      "{\"eisenstein\": 48, \"height\": 48, \"name\": \"2*T11 + T23\", \"source\": \"investigations/i_level_feasibility/results/probe_5_14_3.sobj\", \"terms\": \"[(2, (('T', 11),)), (1, (('T', 23),))]\", \"type\": \"B\"}"
+     ],
+     "precision_reason": "highest precision; P200 superseded",
+     "discs": [
+      12,
+      13,
+      28
+     ],
+     "n_points": 960,
+     "pairs": [
+      {
+       "Dco": 12,
+       "Dcy": 13,
+       "n_points": 192,
+       "H": "x^8 - 96*x^6 + 2408*x^4 + 4992*x^2 + 2704",
+       "H_agrees": true,
+       "file": "jvalues/5_14_3/pairs/12_13.json",
+       "bytes": 827295
+      },
+      {
+       "Dco": 12,
+       "Dcy": 28,
+       "n_points": 96,
+       "H": "x^8 - 300*x^6 + 23606*x^4 - 79884*x^2 + 305809",
+       "H_agrees": true,
+       "file": "jvalues/5_14_3/pairs/12_28.json",
+       "bytes": 566673
+      },
+      {
+       "Dco": 13,
+       "Dcy": 12,
+       "n_points": 192,
+       "H": "x^8 - 96*x^6 + 2408*x^4 + 4992*x^2 + 2704",
+       "H_agrees": true,
+       "file": "jvalues/5_14_3/pairs/13_12.json",
+       "bytes": 1092025
+      },
+      {
+       "Dco": 13,
+       "Dcy": 28,
+       "n_points": 192,
+       "H": "x^8 - 160*x^6 + 7016*x^4 - 25984*x^2 + 94864",
+       "H_agrees": true,
+       "file": "jvalues/5_14_3/pairs/13_28.json",
+       "bytes": 1180398
+      },
+      {
+       "Dco": 28,
+       "Dcy": 12,
+       "n_points": 96,
+       "H": "x^8 - 492*x^6 + 81014*x^4 - 4956492*x^2 + 105042001",
+       "H_agrees": true,
+       "file": "jvalues/5_14_3/pairs/28_12.json",
+       "bytes": 567381
+      },
+      {
+       "Dco": 28,
+       "Dcy": 13,
+       "n_points": 192,
+       "H": "x^8 - 160*x^6 + 7016*x^4 - 25984*x^2 + 94864",
+       "H_agrees": true,
+       "file": "jvalues/5_14_3/pairs/28_13.json",
+       "bytes": 827247
+      }
+     ],
+     "index": "jvalues/5_14_3/index.json",
+     "index_bytes": 116377,
+     "labels": {
+      "available": false,
+      "reason": "no labels for 5_14_3 in investigations/j_shimura_reciprocity/results/labels.json"
+     },
+     "provenance": {
+      "exported": "2026-12-16T11:33:54",
+      "arguments": {
+       "level": "5_14_3",
+       "precision": 500,
+       "out": "dvk-database/build/data",
+       "pairs": null,
+       "precision_reason": "highest precision; P200 superseded",
+       "sessions": {
+        "12": "131126_071808",
+        "13": "131126_071932",
+        "28": "131126_072018"
+       }
+      },
+      "datasets": {
+       "path": "datasets",
+       "commit": "92b658e6a0b18345865f2079b4c13f8340ee0eb7",
+       "branch": "main",
+       "dirty": false
+      },
+      "datasets_versions": "Last sync: 2026-12-15T19:41:44\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: c52a5f8089148f2a2f52d82337146cc811d4d6df\nlevel-computations-dev: 8f0dd0ef785f70f4df8df91d34d166f042b55241\n",
+      "code": {
+       "level-computations-dev": {
+        "path": "level-computations-dev",
+        "commit": "81524184f8f15606a74d1c67f7b9220f2e1b9d8c",
+        "branch": "main",
+        "dirty": false
+       },
+       "darmonpoints-dev": {
+        "path": "darmonpoints-dev",
+        "commit": "c52a5f8089148f2a2f52d82337146cc811d4d6df",
+        "branch": "dvk-level-experimental",
+        "dirty": false
+       },
+       "dvk-database": {
+        "path": "dvk-database",
+        "commit": "ab4a6667aa5db005c245bc04ab452749af30b70f",
+        "branch": "master",
+        "dirty": false
+       }
+      },
+      "schema_version": 4
+     }
+    },
+    "7_6_5": {
+     "p": 7,
+     "D": 6,
+     "N": 5,
+     "precision": 500,
+     "padic_field": {
+      "p": 7,
+      "cap": 500,
+      "modulus": "x^2 - x - 1",
+      "gen": "g"
+     },
+     "padic_fields": [
+      {
+       "p": 7,
+       "cap": 500,
+       "modulus": "x^2 - x - 1",
+       "gen": "g"
+      }
+     ],
+     "sessions": {
+      "5": "131126_050847",
+      "24": "131126_050954",
+      "69": "131126_051017"
+     },
+     "sessions_pinned": true,
+     "sessions_ignored": {},
+     "runs": {
+      "5": {
+       "manifest": "manifests/level_7_6_5_500_131126_050847.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T11",
+        "terms": "[(1, (('T', 11),))]",
+        "eisenstein": 12,
+        "height": 12,
+        "source": "investigations/i_level_feasibility/results/probe_7_6_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-13T05:10:49",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "24": {
+       "manifest": "manifests/level_7_6_5_500_131126_050954.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T11",
+        "terms": "[(1, (('T', 11),))]",
+        "eisenstein": 12,
+        "height": 12,
+        "source": "investigations/i_level_feasibility/results/probe_7_6_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-13T05:10:49",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      },
+      "69": {
+       "manifest": "manifests/level_7_6_5_500_131126_051017.manifest.json",
+       "killer": {
+        "type": "B",
+        "name": "T11",
+        "terms": "[(1, (('T', 11),))]",
+        "eisenstein": 12,
+        "height": 12,
+        "source": "investigations/i_level_feasibility/results/probe_7_6_5.sobj"
+       },
+       "magma_version": "2 27 7",
+       "start": "2026-11-13T05:10:49",
+       "code": {
+        "level-computations-dev": {
+         "commit": "5b74275d9027c1d707de6829d82e3b8b2cf63744",
+         "branch": "main",
+         "dirty": ""
+        },
+        "darmonpoints-dev": {
+         "commit": "0e2e1629fe7889f40b9c1311d866933244705a57",
+         "branch": "dvk-level-experimental",
+         "dirty": ""
+        }
+       }
+      }
+     },
+     "killers": [
+      "{\"eisenstein\": 12, \"height\": 12, \"name\": \"T11\", \"source\": \"investigations/i_level_feasibility/results/probe_7_6_5.sobj\", \"terms\": \"[(1, (('T', 11),))]\", \"type\": \"B\"}"
+     ],
+     "precision_reason": "highest precision; P200 and P300 not exported; support lindeps at P500",
+     "discs": [
+      5,
+      24,
+      69
+     ],
+     "n_points": 960,
+     "pairs": [
+      {
+       "Dco": 5,
+       "Dcy": 24,
+       "n_points": 96,
+       "H": "x^8 + 152*x^4 - 1920*x^2 + 5776",
+       "H_agrees": true,
+       "file": "jvalues/7_6_5/pairs/5_24.json",
+       "bytes": 778383
+      },
+      {
+       "Dco": 5,
+       "Dcy": 69,
+       "n_points": 192,
+       "H": "x^8 + 30*x^6 + 527*x^4 - 7890*x^2 + 22801",
+       "H_agrees": true,
+       "file": "jvalues/7_6_5/pairs/5_69.json",
+       "bytes": 1554354
+      },
+      {
+       "Dco": 24,
+       "Dcy": 5,
+       "n_points": 96,
+       "H": "x^8 + 152*x^4 - 1920*x^2 + 5776",
+       "H_agrees": true,
+       "file": "jvalues/7_6_5/pairs/24_5.json",
+       "bytes": 676869
+      },
+      {
+       "Dco": 24,
+       "Dcy": 69,
+       "n_points": 192,
+       "H": "x^8 + 34*x^6 + 295*x^4 + 654*x^2 + 9",
+       "H_agrees": true,
+       "file": "jvalues/7_6_5/pairs/24_69.json",
+       "bytes": 985044
+      },
+      {
+       "Dco": 69,
+       "Dcy": 5,
+       "n_points": 192,
+       "H": "x^8 + 30*x^6 + 527*x^4 - 7890*x^2 + 22801",
+       "H_agrees": true,
+       "file": "jvalues/7_6_5/pairs/69_5.json",
+       "bytes": 1497188
+      },
+      {
+       "Dco": 69,
+       "Dcy": 24,
+       "n_points": 192,
+       "H": "x^8 + 34*x^6 + 295*x^4 + 654*x^2 + 9",
+       "H_agrees": true,
+       "file": "jvalues/7_6_5/pairs/69_24.json",
+       "bytes": 1212431
+      }
+     ],
+     "index": "jvalues/7_6_5/index.json",
+     "index_bytes": 131304,
+     "labels": {
+      "available": false,
+      "reason": "no labels for 7_6_5 in investigations/j_shimura_reciprocity/results/labels.json"
+     },
+     "provenance": {
+      "exported": "2026-12-16T11:34:12",
+      "arguments": {
+       "level": "7_6_5",
+       "precision": 500,
+       "out": "dvk-database/build/data",
+       "pairs": null,
+       "precision_reason": "highest precision; P200 and P300 not exported; support lindeps at P500",
+       "sessions": {
+        "5": "131126_050847",
+        "24": "131126_050954",
+        "69": "131126_051017"
+       }
+      },
+      "datasets": {
+       "path": "datasets",
+       "commit": "92b658e6a0b18345865f2079b4c13f8340ee0eb7",
+       "branch": "main",
+       "dirty": false
+      },
+      "datasets_versions": "Last sync: 2026-12-15T19:41:44\nSage: SageMath version 10.1, Release Date: 2023-08-20\ndarmonpoints-dev: c52a5f8089148f2a2f52d82337146cc811d4d6df\nlevel-computations-dev: 8f0dd0ef785f70f4df8df91d34d166f042b55241\n",
+      "code": {
+       "level-computations-dev": {
+        "path": "level-computations-dev",
+        "commit": "81524184f8f15606a74d1c67f7b9220f2e1b9d8c",
+        "branch": "main",
+        "dirty": false
+       },
+       "darmonpoints-dev": {
+        "path": "darmonpoints-dev",
+        "commit": "c52a5f8089148f2a2f52d82337146cc811d4d6df",
+        "branch": "dvk-level-experimental",
+        "dirty": false
+       },
+       "dvk-database": {
+        "path": "dvk-database",
+        "commit": "ab4a6667aa5db005c245bc04ab452749af30b70f",
+        "branch": "master",
+        "dirty": false
+       }
+      },
+      "schema_version": 4
+     }
+    }
+   }
+  }
+ },
+ "updated": "2026-12-16T11:34:12"
+}
