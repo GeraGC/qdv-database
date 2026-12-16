@@ -1,12 +1,18 @@
-# Export format of the public database (schema version 3)
+# Export format of the public database (schema version 4)
 
 This document describes the JSON files that `exporter/` writes from the datasets (`gmx-points-dataset`) and that
 the static site reads. The files depend neither on Sage nor on the library: every number is stored exactly, and the
-Sage snippets rebuild the values in a fresh Sage session. Versions 2 and 3 cover the **single J values (PS = 1)** of every
+Sage snippets rebuild the values in a fresh Sage session. Versions 2 to 4 cover the **single J values (PS = 1)** of every
 triplet $p.D.N$, with their recognitions, and the precomputed data (quaternion algebras, orders, candidates, embeddings) with the
 stored arithmetic groups.
 
-**Changes from version 2** (branch `lift-free-export`, 2026-12-12; not released yet):
+**Changes from version 3** (branch `schema-4`, 2026-12-15; not released yet):
+- points of the parities `Jn` and `Jq` (labels `…-Jn`, `…-Jq`), with in-field, support lindep and derived
+  certificates (`Jq`: derived only); see "Parities";
+- each entry of `identifiers` has `Jn`; `lift_free_parities` is `["Jp", "Jq", "Jn"]`;
+- certificates can have the method `derived` (`route`, `power`, `match_digits`, `files`).
+
+**Changes from version 2** (branch `lift-free-export`, 2026-12-12; released as preview-4):
 - each entry of `identifiers` has `Jq` = Jeven · Jodd^(−p), the second lift-free value (see "Parities");
 - pair files carry `field_convention` (`record`: field polynomial, convention, sign of √D relative to B1 for Dco and
   Dcy; `relation_to_B1`: `same` | `iso` | `conj`) and `lift_free_parities` (`["Jp", "Jq"]`).
@@ -43,7 +49,7 @@ Eichler order. The JSON keys keep the historical name `level` (value `p_D_N`); t
 ## Points and labels
 
 A **point** is one J value: a cocycle of discriminant `Dco` (stored embedding `i`) evaluated at a cycle of
-discriminant `Dcy` (stored embedding `j`), in one of four parities. Its label is
+discriminant `Dcy` (stored embedding `j`), in one of six parities (four before version 4). Its label is
 
 ```
 p.D.N-Dco.Dcy-i.j-parity        e.g. 5.6.1-8.53-0.3-Je
@@ -53,7 +59,7 @@ p.D.N-Dco.Dcy-i.j-parity        e.g. 5.6.1-8.53-0.3-Je
 - `D`, `N`: the discriminant of the quaternion algebra B and the level of the Eichler order;
 - `i`, `j`: 0-based positions in the stored embedding lists `EMB_<D>_<N>_<disc>` of `Precomputed_data/embeddings.json`.
   These are the indices of the datasets, and they carry no structure;
-- `parity`: one of `Jp`, `Jm`, `Je`, `Jo`.
+- `parity`: one of `Jp`, `Jm`, `Je`, `Jo`, and from version 4 `Jn`, `Jq`.
 
 The point page shows the structured labels `(S, c)` of the two embeddings, from investigation (j):
 - `S`: the primes of disc(B)·N at which the orientation of the embedding differs from embedding 0;
@@ -87,6 +93,26 @@ group presentation, p-adic field or backend are compared through `Jp` and `Jq` (
 are those of the B1 field (`iso`: through the field isomorphism fixing √Dco); `conj` means the lift-free value at cycle
 embedding j is the inverse of the B1 value at the conjugate embedding (`embedding_labels` bar permutation).
 `tests/check_export.py` checks `Jq` against the stored values and the formula.
+
+**Jn and Jq points** (version 4). Two lift-free parities have points of their own:
+
+| parity | value | certificates |
+|---|---|---|
+| `Jn` | (Jeven · Jodd)^((p−1)/2) · J0^((p+1)/2) = Jm^((p−1)/2) · J0 = Jp^((p+1)/2) / Jq | in-field, support lindep, derived |
+| `Jq` | Jeven · Jodd^(−p) | derived only |
+
+- No lindep or algdep is run on them: `lindep` and `algdep` are `null`, and `in_field` is `null` for `Jq`.
+- `Jn` is the lift-free generator recognized directly (lowest height at level 1); `Jq` is certified from `Jp` and
+  `Jn`.
+- Identifiers carry `Jn` next to `Jq`, and `lift_free_parities` is `["Jp", "Jq", "Jn"]`.
+- Their certificate records may contain a certificate with `method` = `"derived"` (letter D in the reports). Its
+  `route` is `{source: exponent}`, over the parities and `"J0"` (in-field certificates of J0 in
+  T = Q(√Dco, √Dcy), datasets folder `in_field_T/`). It also carries `power` E (ι(y) = (J ζ)^E), `match_digits`
+  (agreement of the p-adic embeddings of the subfields) and `files` (the in-field files used). It counts only when
+  its canonical polynomial cancels more than half of the digits of J̃ (level-computations
+  `level_computations/recognition/derived.py`).
+- `tests/check_export.py` checks the exported `Jn` against the stored value and both formulas.
+- Source: investigations/recognition_performance/jq_lift_free (REPORT.md §§6–8).
 
 ## Encodings
 
@@ -151,7 +177,7 @@ embedding j is the inverse of the B1 value at the conjugate embedding (`embeddin
 - `H` is the conjectural field recorded by the recognitions: the compositum of the narrow (ring) class fields of
   Dco and Dcy. `H_computed` is the same field recomputed by `dvk_wrappers.conjectural_field_poly` at export time.
 - `identifiers` holds the stored raw data of each pair of embeddings:
-  - `Jeven`, `Jodd`, `J0` (p-adic), and (version 3) the lift-free `Jq` (p-adic);
+  - `Jeven`, `Jodd`, `J0` (p-adic), and the lift-free `Jq` (version 3) and `Jn` (version 4) (p-adic);
   - `factor` (the stored values are those of factor × the cycle) and `cycle_scaling`;
   - `stored_scaling`, `hecke_operator`;
   - the source `file`.
@@ -261,7 +287,7 @@ The manifest of each run adds the sha256 of every input file.
   adds `p`, `Gn_file`, `Gpn_file` and `wp`.
 - `labels` are the (S, c) labels of investigation (j). They exist only for the discriminants of 5.6.1 and 3.10.1.
 
-## What versions 2 and 3 leave out
+## What versions 2 to 4 leave out
 
 - products of several values (PS > 1);
 - values at other precisions;

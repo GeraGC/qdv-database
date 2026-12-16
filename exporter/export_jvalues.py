@@ -50,9 +50,13 @@ from level_computations import lift_free as lf  # noqa: E402
 
 from exporter import encode  # noqa: E402
 
-SCHEMA_VERSION = 3  # 3: identifiers carry the lift-free Jq; pairs carry field_convention and lift_free_parities
+# 3: identifiers carry the lift-free Jq; pairs carry field_convention and lift_free_parities
+# 4: points of the lift-free parities Jn = Jm^((p-1)/2) J0 (recognized) and Jq = Jeven Jodd^(-p) (derived
+#    certificates only); identifiers carry Jn; certificates may have the method "derived"
+SCHEMA_VERSION = 4
 DATASETS = Path(dm.READ_PATH)
-PARITIES = ["Jp", "Jm", "Je", "Jo"]
+PARITIES = ["Jp", "Jm", "Je", "Jo", "Jn", "Jq"]
+LIFT_FREE_PARITIES = ["Jp", "Jq", "Jn"]  # independent of the degree-zero lift of the cycle
 LABELS_JSON = DARMONVONK / "investigations/j_shimura_reciprocity/results/labels.json"
 LEVELS_CONFIG = REPO / "exporter/levels.json"
 RECOGNITION_KINDS = ("lindeps", "algdeps", "in_field", "certificates", "lindeps_support")
@@ -85,7 +89,10 @@ def provenance(args) -> dict:
         "arguments": vars(args),
         "datasets": git_state(DATASETS),
         "datasets_versions": (DATASETS / "VERSIONS.txt").read_text(),
-        "code": {name: git_state(DARMONVONK / name) for name in ("level-computations-dev", "darmonpoints-dev", "dvk-database")},
+        # level-computations: the tree imported (LEVEL_COMPUTATIONS), which may be a branch worktree
+        "code": {"level-computations-dev": git_state(LEVEL_COMPUTATIONS),
+                 **{name: git_state(DARMONVONK / name) for name in ("darmonpoints-dev",)},
+                 "dvk-database": git_state(REPO)},
         "schema_version": SCHEMA_VERSION,
     }
 
@@ -355,7 +362,7 @@ def export_level(args) -> dict:
                 for ident in [k for k in idents if k[1] == i]:
                     j = ident[3]
                     point = ((j,), (0,))
-                    J = db.J(ident)[parity]
+                    J = db.J_parity_value(ident, parity)
                     if field is None:
                         field = encode.padic_field(J.parent())
                     elif encode.padic_field(J.parent()) != field:
@@ -365,6 +372,7 @@ def export_level(args) -> dict:
                         identifiers[f"{i}.{j}"] = {
                             "Jeven": encode.padic(ev["Jeven"]), "Jodd": encode.padic(ev["Jodd"]), "J0": encode.padic(ev["J0"]),
                             "Jq": encode.padic(db.J_lift_free(ident)["Jq"]),
+                            "Jn": encode.padic(db.J_n(ident)),
                             "factor": int(ev["factor"]), "cycle_scaling": int(ev.get("cycle_scaling", 1)),
                             "stored_scaling": int(db._stored_scaling(ident)),
                             "hecke_operator": encode.jsonable(ev.get("hecke_operator")),
@@ -413,7 +421,7 @@ def export_level(args) -> dict:
         pair = {"schema_version": SCHEMA_VERSION, "level": args.level, "p": p, "D": D, "N": N, "Dco": Dco, "Dcy": Dcy,
                 "precision": args.precision, "session": db.session_id, "run": runs[Dco], "padic_field": field,
                 "H": H, "H_computed": H_computed, "H_agrees": H == H_computed,
-                "field_convention": field_convention, "lift_free_parities": list(JValuesDB.LIFT_FREE_PARITIES),
+                "field_convention": field_convention, "lift_free_parities": LIFT_FREE_PARITIES,
                 "labels": {"cocycle": {e: label_of(Dco, e) for e in cocycle_embs},
                            "cycle": {j: label_of(Dcy, j) for j in sorted({k[3] for k in idents})}},
                 "identifiers": identifiers, "recognition_files": files, "points": points}

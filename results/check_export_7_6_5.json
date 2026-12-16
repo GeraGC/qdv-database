@@ -1,11 +1,12 @@
 {
  "level": "7_6_5",
  "precision": 500,
- "n_points": 640,
+ "n_points": 960,
  "stats": {
   "parity_checked": 640,
   "lift_free_checked": 160,
-  "snippet_checked": 640,
+  "lift_free_Jn_checked": 160,
+  "snippet_checked": 960,
   "lindeps_support_checked": 448,
   "in_field_checked": 448
  },
@@ -14,9 +15,10 @@
  },
  "certificate_status": {
   "agree": 448,
+  "single": 256,
   "none": 192
  },
  "failures": {},
  "n_failures": {},
- "seconds": 2.0
+ "seconds": 2.3
 }

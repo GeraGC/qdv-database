@@ -1,7 +1,7 @@
 // Page of one J value: point.html?label=p.D.N-Dco.Dcy-i.j-parity
 import {
   getCatalog, getPoint, parseLabel, makeLabel, copyText, esc, tex, polyTex, embLabel,
-  padicTex, shortDigits, renderFooter, perfMark, PARITIES, PARITY_TEX,
+  padicTex, shortDigits, renderFooter, perfMark, PARITIES, PARITY_TEX, PARITY_SYMBOL, DERIVED_ONLY,
 } from "./common.js";
 import { initKnowls, kn, ki } from "./knowl-ui.js";
 
@@ -52,7 +52,7 @@ function sectionValue(pt, pair) {
     (Sage: <code>Qp(${f.p}, ${f.cap}).extension(${esc(f.modulus)})</code>).
     The value is stored as <span data-tex="J = ${f.p}^{v}(u_0 + u_1 g) + O(${f.p}^{P})"></span>
     with v = ${J.v} and P = ${J.prec}.</p>
-  <div class="formula" data-tex-display="${esc(`${pt.parity === "Jp" ? "J^+" : pt.parity === "Jm" ? "J^-" : pt.parity === "Je" ? "J^e" : "J^o"} = ${padicTex(J, f.p, 8)}`)}"></div>
+  <div class="formula" data-tex-display="${esc(`${PARITY_SYMBOL[pt.parity] || pt.parity} = ${padicTex(J, f.p, 8)}`)}"></div>
   <div class="kv">${unit}</div>
   <details><summary>All digits of u<sub>0</sub>, u<sub>1</sub></summary>
     ${J.u.map((x, k) => `<p class="small muted">u<sub>${k}</sub></p><div class="bigval">${esc(x)}</div>`).join("")}
@@ -61,6 +61,11 @@ function sectionValue(pt, pair) {
 
 function sectionCertificates(pt) {
   const c = pt.certificate;
+  if (!c && DERIVED_ONLY.includes(pt.parity)) {
+    return `<h2>Recognition${ki("certificates")}</h2><p class="muted">No ${kn("derived_certificate", "derived certificate")}:
+      the in-field certificates it is built from (of J<sup>+</sup> and J<sub>n</sub>, or of J<sup>+</sup>, J<sup>−</sup> and
+      J<sub>0</sub>) are not all available for this value.</p>`;
+  }
   if (!c) return `<h2>Recognition${ki("certificates")}</h2><p class="muted">No certificate comparison is stored for this value.</p>`;
   const groupOf = {};
   Object.entries(c.groups || {}).forEach(([fp, methods], n) => methods.forEach((m) => { groupOf[m] = { fp, n: n + 1 }; }));
@@ -80,13 +85,35 @@ function sectionCertificates(pt) {
     method's own held-out check (lindep has none).</p>
   ${rows ? `<div class="scroll-x"><table class="data"><thead><tr><th>Method</th><th>Degree</th><th>Digits / precision</th><th>Confirmed</th>
     <th>Counted</th><th>Group</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
-  ${(c.not_counted || []).length ? `<p class="note">Not counted: ${c.not_counted.map(esc).join(", ")}.</p>` : ""}`;
+  ${(c.not_counted || []).length ? `<p class="note">Not counted: ${c.not_counted.map(esc).join(", ")}.</p>` : ""}
+  ${derivedNote(c)}`;
+}
+
+/** The route of a derived certificate: the product of values whose in-field certificates give its element. */
+function derivedNote(c) {
+  const d = (c.certificates || []).find((x) => x.method === "derived");
+  if (!d || !d.route) return "";
+  const factor = ([s, e]) => {
+    const base = s === "J0" ? "J_0" : PARITY_SYMBOL[s] || s;
+    return e === 1 ? base : `(${base})^{${e}}`;
+  };
+  const product = Object.entries(d.route).map(factor).join("\\,");
+  return `<p>The ${kn("derived_certificate", "derived certificate")} multiplies in-field certificates:
+    <span data-tex="${esc(`J = ${product}`)}"></span>${d.power && String(d.power) !== "1"
+      ? ` (an element y of L with <span data-tex="\\iota(y) = (J\\,\\zeta)^{${esc(d.power)}}"></span>)` : ""}.
+    It counts only when its canonical polynomial cancels more than half the digits of <span data-tex="\\tilde{J}"></span>
+    for this J.</p>`;
 }
 
 function sectionLindep(pt, p, which = "lindep") {
   const l = pt[which];
   const title = which === "lindep" ? `Lindep${ki("lindep")}` : `Support lindep${ki("support_lindep")}`;
   if (which === "lindep_support" && (l === null || l === undefined)) return "";
+  if (which === "lindep" && (l === null || l === undefined) && (pt.parity === "Jn" || DERIVED_ONLY.includes(pt.parity))) {
+    return `<h2>${title}</h2><p class="muted">Not run for this parity (${DERIVED_ONLY.includes(pt.parity)
+      ? `its only certificates are ${kn("derived_certificate", "derived")} ones`
+      : "its certificates are the in-field, support lindep and derived ones"}).</p>`;
+  }
   if (l === null || l === undefined) return `<h2>${title}</h2><p class="muted">No relation found.</p>`;
   const root = l.root === "J'" ? `J/${p}^{v(J)}` : l.root === "J" ? "J" : null;
   const fc = l.field || {};
@@ -110,6 +137,9 @@ function sectionLindep(pt, p, which = "lindep") {
 
 function sectionAlgdep(pt) {
   const a = pt.algdep;
+  if (!a && (pt.parity === "Jn" || DERIVED_ONLY.includes(pt.parity))) {
+    return `<h2>Algdep${ki("algdep")}</h2><p class="muted">Not run for this parity.</p>`;
+  }
   if (!a) return `<h2>Algdep${ki("algdep")}</h2><p class="muted">No algdep file.</p>`;
   const rows = Object.entries(a.degrees).map(([d, r]) => {
     if (!r) return `<h3>Degree ${d}</h3><p class="muted">No relation.</p>`;
@@ -130,6 +160,10 @@ function sectionAlgdep(pt) {
 
 function sectionInField(pt, pair) {
   const f = pt.in_field;
+  if ((f === null || f === undefined) && DERIVED_ONLY.includes(pt.parity)) {
+    return `<h2>In-field${ki("in_field")}</h2><p class="muted">Not run: this parity is certified only by
+      ${kn("derived_certificate", "derived certificates")}.</p>`;
+  }
   if (f === null || f === undefined) return `<h2>In-field${ki("in_field")}</h2><p class="muted">Not recognized in H.</p>`;
   const coords = (name) => `<div>${name}</div><div class="mono small">[${f[name].map((c) => esc(shortDigits(c, 16))).join(", ")}]</div>`;
   return `
@@ -161,6 +195,7 @@ function sectionRaw(pt, pair) {
   <div class="kv">
     ${row("Jeven")}${row("Jodd")}${row("J0")}
     ${id.Jq ? row("Jq", `${kn("lift_free", "Jq")} = Jeven·Jodd<sup>−p</sup>`) : ""}
+    ${id.Jn ? row("Jn", `${kn("lift_free", "Jn")} = (Jeven·Jodd)<sup>(p−1)/2</sup>·J0<sup>(p+1)/2</sup>`) : ""}
     ${fcv ? `<div>${kn("padic_field", "field convention")}</div><div>${esc(fcv.relation_to_B1)} <span class="muted small">(relative to B1)</span></div>` : ""}
     <div>${kn("cycle_factor", "cycle factor")}</div><div>${id.factor} <span class="muted small">(the values are those of ${id.factor}× the cycle)</span></div>
     <div>scaling</div><div>${id.stored_scaling}</div>

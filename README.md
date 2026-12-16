@@ -11,8 +11,10 @@ recognized as. It is the companion of the articles that use these computations.
 
 ## What is in it
 
-- **J values:** every value, in its four parities, at a stated p-adic precision. Each value comes with:
-  - the recognitions by lindep, algdep, the in-field method and (for one triplet) the support lindep;
+- **J values:** every value, in its six parities (Jp, Jm, Je, Jo and the lift-free Jn, Jq), at a stated p-adic
+  precision. Each value comes with:
+  - the recognitions by lindep, algdep, the in-field method and, where run, the support lindep, and the derived
+    certificates of Jn and Jq;
   - the comparison of their certificates;
   - a line of Sage code that rebuilds it exactly.
 - **Quaternion algebras and groups:** the algebras, Eichler orders, candidates and optimal embeddings, and the stored

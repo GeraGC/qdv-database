@@ -3,14 +3,15 @@
 For every point of ``build/data/jvalues/<level>``:
 
 1. **snippet round trip**: the Sage snippet, preparsed and executed in a fresh namespace, gives a p-adic number equal
-   to the stored value ``JValuesDB.J(ident)[parity]``, with the same valuation and absolute precision; ``H`` is the
+   to the stored value ``JValuesDB.J_parity_value(ident, parity)``, with the same valuation and absolute precision; ``H`` is the
    stored conjectural field and ``f`` the stored lindep polynomial;
 2. **lindep polynomial**: the number of p-adic digits the exported ``ff`` cancels at its certified root (J / p^v(J)
    or J, ``recognition.certificates.from_lindep``), against the relative precision; the records without a certified
    root must carry the certificate's error;
 3. **parities**: the exported raw values satisfy Jp = Jeven J0 / Jodd, Jm = Jeven Jodd J0, Je = Jeven J0,
    Jo = Jodd (``dvk_wrappers.dvk_J_values_mult``) when the stored scaling is 1, and the exported lift-free
-   Jq = Jeven Jodd^(-p) (``JValuesDB.J_lift_free``);
+   Jq = Jeven Jodd^(-p) (``JValuesDB.J_lift_free``) and (schema 4) Jn = (Jeven Jodd)^a J0^(a+1), a = (p-1)/2
+   (``JValuesDB.J_n``), with Jn = Jp^(a+1)/Jq;
 4. **in-field**: x = beta / gamma in L = NumberField(H) (coordinates in the power basis of the generator);
 5. **counts**: index rows = points of the pair files, unique labels, and the certificate statuses per file equal the
    ``status_counts`` recorded in the certificate files.
@@ -82,7 +83,8 @@ def check_level(args) -> dict:
             i, j = map(int, key.split("."))
             field_line = pair["points"][0]["sage"].split("; J = ")[0]
             ns = run_snippet(field_line + "; " + "; ".join(
-                f"{name} = {sage_padic_expr(ident[name], p)}" for name in ("Jeven", "Jodd", "J0", "Jq")))
+                f"{name} = {sage_padic_expr(ident[name], p)}" for name in ("Jeven", "Jodd", "J0", "Jq", "Jn")
+                if name in ident))
             Je, Jo, J0 = ns["Jeven"], ns["Jodd"], ns["J0"]
             stored = db.J((Dco, i, Dcy, j))
             derived = {"Jp": Je * J0 / Jo, "Jm": Je * Jo * J0, "Je": Je * J0, "Jo": Jo}
@@ -95,6 +97,13 @@ def check_level(args) -> dict:
             if ns["Jq"] != Jq_stored or Je / Jo ** p != Jq_stored:
                 failures["lift_free_Jq"].append(f"{Dco}.{Dcy}-{i}.{j}")
             stats["lift_free_checked"] += 1
+            if "Jn" in ns:
+                a = (p - 1) // 2
+                Jn_stored = db.J_n((Dco, i, Dcy, j))
+                if ns["Jn"] != Jn_stored or (Je * Jo) ** a * J0 ** (a + 1) != Jn_stored \
+                        or (Je * J0 / Jo) ** (a + 1) / Jq_stored != Jn_stored:
+                    failures["lift_free_Jn"].append(f"{Dco}.{Dcy}-{i}.{j}")
+                stats["lift_free_Jn_checked"] += 1
         # 1, 2, 4
         for pt in pair["points"]:
             n_points += 1
@@ -103,7 +112,7 @@ def check_level(args) -> dict:
                 failures["duplicate_label"].append(label)
             labels.add(label)
             ns = run_snippet(pt["sage"])
-            stored = db.J((Dco, pt["i"], Dcy, pt["j"]))[pt["parity"]]
+            stored = db.J_parity_value((Dco, pt["i"], Dcy, pt["j"]), pt["parity"])
             J = ns["J"]
             if J.parent() is not stored.parent():
                 J = stored.parent()(J.polynomial().list()).add_bigoh(J.precision_absolute())

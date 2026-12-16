@@ -20,15 +20,20 @@ export function getJSON(path) {
 
 export const getCatalog = () => getJSON("catalog.json");
 
-export const PARITIES = ["Jp", "Jm", "Je", "Jo"];
+export const PARITIES = ["Jp", "Jm", "Je", "Jo", "Jn", "Jq"];
 export const PARITY_TEX = {
   Jp: "J^+ = J_{\\mathrm{even}}\\, J_0 / J_{\\mathrm{odd}}",
   Jm: "J^- = J_{\\mathrm{even}}\\, J_{\\mathrm{odd}}\\, J_0",
   Je: "J^e = J_{\\mathrm{even}}\\, J_0",
   Jo: "J^o = J_{\\mathrm{odd}}",
+  Jn: "J_n = (J^-)^{(p-1)/2} J_0 = (J_{\\mathrm{even}}\\, J_{\\mathrm{odd}})^{(p-1)/2} J_0^{(p+1)/2}",
+  Jq: "J_q = J_{\\mathrm{even}}\\, J_{\\mathrm{odd}}^{-p} = (J^+)^{(p+1)/2} / J_n",
 };
+export const PARITY_SYMBOL = { Jp: "J^+", Jm: "J^-", Je: "J^e", Jo: "J^o", Jn: "J_n", Jq: "J_q" };
+// parities whose values are only certified by derived certificates (no lindep, algdep or in-field run)
+export const DERIVED_ONLY = ["Jq"];
 
-const LABEL_RE = /^(\d+)\.(\d+)\.(\d+)-(\d+)\.(\d+)-(\d+)\.(\d+)-(J[pmeo])$/;
+const LABEL_RE = /^(\d+)\.(\d+)\.(\d+)-(\d+)\.(\d+)-(\d+)\.(\d+)-(J[pmeonq])$/;
 
 /** "5.6.1-8.53-0.3-Je" -> {p, D, N, Dco, Dcy, i, j, parity, level: "5_6_1"}; null if malformed. */
 export function parseLabel(label) {
